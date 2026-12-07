@@ -1,0 +1,649 @@
+{
+  "sistema": "athenas",
+  "nome_completo": "ATHENAS",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../athenas/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "Firebird",
+    "tabelas": [
+      "C000007",
+      "C000009",
+      "C000017",
+      "C000018",
+      "C000025",
+      "C000049",
+      "LC_SISTEMAS.UNIDADE"
+    ]
+  },
+  "entidades": {
+    "categoria": {
+      "origem_tabela": "C000017",
+      "destino_tabela": "lc_sistemas.categoria",
+      "campos": {
+        "codigo": {
+          "origem": "C000017.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "grupo": {
+          "origem": "C000017.grupo",
+          "sinonimos": [
+            "GRUPO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "C000007",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "codigo": {
+          "origem": "C000007.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "C000007.nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "cpf": {
+          "origem": "C000007.cpf",
+          "sinonimos": [
+            "CPF"
+          ],
+          "tipo": "texto"
+        },
+        "apelido": {
+          "origem": "C000007.apelido",
+          "sinonimos": [
+            "APELIDO"
+          ],
+          "tipo": "texto"
+        },
+        "rg": {
+          "origem": "C000007.rg",
+          "sinonimos": [
+            "RG"
+          ],
+          "tipo": "texto"
+        },
+        "rg_orgao": {
+          "origem": "C000007.rg_orgao",
+          "sinonimos": [
+            "RG_ORGAO"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "C000007.endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "C000007.bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "C000007.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "C000007.numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "complemento": {
+          "origem": "C000007.complemento",
+          "sinonimos": [
+            "COMPLEMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "telefone1": {
+          "origem": "C000007.telefone1",
+          "sinonimos": [
+            "TELEFONE1"
+          ],
+          "tipo": "texto"
+        },
+        "telefone2": {
+          "origem": "C000007.telefone2",
+          "sinonimos": [
+            "TELEFONE2"
+          ],
+          "tipo": "texto"
+        },
+        "telefone3": {
+          "origem": "C000007.telefone3",
+          "sinonimos": [
+            "TELEFONE3"
+          ],
+          "tipo": "texto"
+        },
+        "celular": {
+          "origem": "C000007.celular",
+          "sinonimos": [
+            "CELULAR"
+          ],
+          "tipo": "texto"
+        },
+        "email": {
+          "origem": "C000007.email",
+          "sinonimos": [
+            "EMAIL"
+          ],
+          "tipo": "texto"
+        },
+        "conjuge": {
+          "origem": "C000007.conjuge",
+          "sinonimos": [
+            "CONJUGE"
+          ],
+          "tipo": "texto"
+        },
+        "limite": {
+          "origem": "C000007.limite",
+          "sinonimos": [
+            "LIMITE"
+          ],
+          "tipo": "texto"
+        },
+        "data_cadastro": {
+          "origem": "C000007.data_cadastro",
+          "sinonimos": [
+            "DATA_CADASTRO"
+          ],
+          "tipo": "texto"
+        },
+        "cod_municipio_ibge": {
+          "origem": "C000007.cod_municipio_ibge",
+          "sinonimos": [
+            "COD_MUNICIPIO_IBGE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "C000009",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "codigo": {
+          "origem": "C000009.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "C000009.nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj": {
+          "origem": "C000009.cnpj",
+          "sinonimos": [
+            "CNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "ie": {
+          "origem": "C000009.ie",
+          "sinonimos": [
+            "IE"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "C000009.endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "C000009.bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "C000009.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "C000009.numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "telefone1": {
+          "origem": "C000009.telefone1",
+          "sinonimos": [
+            "TELEFONE1"
+          ],
+          "tipo": "texto"
+        },
+        "telefone2": {
+          "origem": "C000009.telefone2",
+          "sinonimos": [
+            "TELEFONE2"
+          ],
+          "tipo": "texto"
+        },
+        "fax": {
+          "origem": "C000009.fax",
+          "sinonimos": [
+            "FAX"
+          ],
+          "tipo": "texto"
+        },
+        "contato1": {
+          "origem": "C000009.contato1",
+          "sinonimos": [
+            "CONTATO1"
+          ],
+          "tipo": "texto"
+        },
+        "contato2": {
+          "origem": "C000009.contato2",
+          "sinonimos": [
+            "CONTATO2"
+          ],
+          "tipo": "texto"
+        },
+        "celular1": {
+          "origem": "C000009.celular1",
+          "sinonimos": [
+            "CELULAR1"
+          ],
+          "tipo": "texto"
+        },
+        "celular2": {
+          "origem": "C000009.celular2",
+          "sinonimos": [
+            "CELULAR2"
+          ],
+          "tipo": "texto"
+        },
+        "email": {
+          "origem": "C000009.email",
+          "sinonimos": [
+            "EMAIL"
+          ],
+          "tipo": "texto"
+        },
+        "cod_municipio_ibge": {
+          "origem": "C000009.cod_municipio_ibge",
+          "sinonimos": [
+            "COD_MUNICIPIO_IBGE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "C000025",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "C000025.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "C000025",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "codigo": {
+          "origem": "C000025.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "produto": {
+          "origem": "C000025.produto",
+          "sinonimos": [
+            "PRODUTO"
+          ],
+          "tipo": "texto"
+        },
+        "codgrupo": {
+          "origem": "C000025.codgrupo",
+          "sinonimos": [
+            "CODGRUPO"
+          ],
+          "tipo": "texto"
+        },
+        "codsubgrupo": {
+          "origem": "C000025.codsubgrupo",
+          "sinonimos": [
+            "CODSUBGRUPO"
+          ],
+          "tipo": "texto"
+        },
+        "codfornecedor": {
+          "origem": "C000025.codfornecedor",
+          "sinonimos": [
+            "CODFORNECEDOR"
+          ],
+          "tipo": "texto"
+        },
+        "cst": {
+          "origem": "C000025.cst",
+          "sinonimos": [
+            "CST"
+          ],
+          "tipo": "texto"
+        },
+        "csosn": {
+          "origem": "C000025.csosn",
+          "sinonimos": [
+            "CSOSN"
+          ],
+          "tipo": "texto"
+        },
+        "classificacao_fiscal": {
+          "origem": "C000025.classificacao_fiscal",
+          "sinonimos": [
+            "CLASSIFICACAO_FISCAL"
+          ],
+          "tipo": "texto"
+        },
+        "unidade": {
+          "origem": "C000025.unidade",
+          "sinonimos": [
+            "UNIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "data_cadastro": {
+          "origem": "C000025.data_cadastro",
+          "sinonimos": [
+            "DATA_CADASTRO"
+          ],
+          "tipo": "texto"
+        },
+        "precocusto": {
+          "origem": "C000025.precocusto",
+          "sinonimos": [
+            "PRECOCUSTO"
+          ],
+          "tipo": "texto"
+        },
+        "precovenda": {
+          "origem": "C000025.precovenda",
+          "sinonimos": [
+            "PRECOVENDA"
+          ],
+          "tipo": "texto"
+        },
+        "precoatacado1": {
+          "origem": "C000025.precoatacado1",
+          "sinonimos": [
+            "PRECOATACADO1"
+          ],
+          "tipo": "texto"
+        },
+        "precovenda2": {
+          "origem": "C000025.precovenda2",
+          "sinonimos": [
+            "PRECOVENDA2"
+          ],
+          "tipo": "texto"
+        },
+        "precovenda3": {
+          "origem": "C000025.precovenda3",
+          "sinonimos": [
+            "PRECOVENDA3"
+          ],
+          "tipo": "texto"
+        },
+        "preco_promocao": {
+          "origem": "C000025.preco_promocao",
+          "sinonimos": [
+            "PRECO_PROMOCAO"
+          ],
+          "tipo": "texto"
+        },
+        "data_promocao": {
+          "origem": "C000025.data_promocao",
+          "sinonimos": [
+            "DATA_PROMOCAO"
+          ],
+          "tipo": "texto"
+        },
+        "fim_promocao": {
+          "origem": "C000025.fim_promocao",
+          "sinonimos": [
+            "FIM_PROMOCAO"
+          ],
+          "tipo": "texto"
+        },
+        "estoqueminimo": {
+          "origem": "C000025.estoqueminimo",
+          "sinonimos": [
+            "ESTOQUEMINIMO"
+          ],
+          "tipo": "texto"
+        },
+        "localicazao": {
+          "origem": "C000025.localicazao",
+          "sinonimos": [
+            "LOCALICAZAO"
+          ],
+          "tipo": "texto"
+        },
+        "peso": {
+          "origem": "C000025.peso",
+          "sinonimos": [
+            "PESO"
+          ],
+          "tipo": "texto"
+        },
+        "peso_liquido": {
+          "origem": "C000025.peso_liquido",
+          "sinonimos": [
+            "PESO_LIQUIDO"
+          ],
+          "tipo": "texto"
+        },
+        "comissao": {
+          "origem": "C000025.comissao",
+          "sinonimos": [
+            "COMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "usa_balanca": {
+          "origem": "C000025.usa_balanca",
+          "sinonimos": [
+            "USA_BALANCA"
+          ],
+          "tipo": "texto"
+        },
+        "aliquota": {
+          "origem": "C000025.aliquota",
+          "sinonimos": [
+            "ALIQUOTA"
+          ],
+          "tipo": "texto"
+        },
+        "referencia": {
+          "origem": "C000025.referencia",
+          "sinonimos": [
+            "REFERENCIA"
+          ],
+          "tipo": "texto"
+        },
+        "codbarra": {
+          "origem": "C000025.codbarra",
+          "sinonimos": [
+            "CODBARRA"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "receber": {
+      "origem_tabela": "C000049",
+      "destino_tabela": "lc_sistemas.receber",
+      "campos": {
+        "codcliente": {
+          "origem": "C000049.codcliente",
+          "sinonimos": [
+            "CODCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "valor_atual": {
+          "origem": "C000049.valor_atual",
+          "sinonimos": [
+            "VALOR_ATUAL"
+          ],
+          "tipo": "texto"
+        },
+        "valor_pago": {
+          "origem": "C000049.valor_pago",
+          "sinonimos": [
+            "VALOR_PAGO"
+          ],
+          "tipo": "texto"
+        },
+        "valor_original": {
+          "origem": "C000049.valor_original",
+          "sinonimos": [
+            "VALOR_ORIGINAL"
+          ],
+          "tipo": "texto"
+        },
+        "valor_juros": {
+          "origem": "C000049.valor_juros",
+          "sinonimos": [
+            "VALOR_JUROS"
+          ],
+          "tipo": "texto"
+        },
+        "situacao": {
+          "origem": "C000049.situacao",
+          "sinonimos": [
+            "SITUACAO"
+          ],
+          "tipo": "texto"
+        },
+        "documento": {
+          "origem": "C000049.documento",
+          "sinonimos": [
+            "DOCUMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "data_emissao": {
+          "origem": "C000049.data_emissao",
+          "sinonimos": [
+            "DATA_EMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "data_vencimento": {
+          "origem": "C000049.data_vencimento",
+          "sinonimos": [
+            "DATA_VENCIMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "data_pagamento": {
+          "origem": "C000049.data_pagamento",
+          "sinonimos": [
+            "DATA_PAGAMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "codvenda": {
+          "origem": "C000049.codvenda",
+          "sinonimos": [
+            "CODVENDA"
+          ],
+          "tipo": "texto"
+        },
+        "tipo": {
+          "origem": "C000049.tipo",
+          "sinonimos": [
+            "TIPO"
+          ],
+          "tipo": "texto"
+        },
+        "numero_cupom": {
+          "origem": "C000049.numero_cupom",
+          "sinonimos": [
+            "NUMERO_CUPOM"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "subcategoria": {
+      "origem_tabela": "C000018",
+      "destino_tabela": "lc_sistemas.subcategoria",
+      "campos": {
+        "codigo": {
+          "origem": "C000018.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "subgrupo": {
+          "origem": "C000018.subgrupo",
+          "sinonimos": [
+            "SUBGRUPO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "lc_sistemas.unidade",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "descricao": {
+          "origem": "lc_sistemas.unidade.descricao",
+          "sinonimos": [
+            "DESCRICAO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

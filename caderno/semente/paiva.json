@@ -1,0 +1,39 @@
+{
+  "sistema": "paiva",
+  "nome_completo": "PAIVA SYSTEM",
+  "chave_no_portal": "paiva",
+  "pacote_no_worker": null,
+  "origem": {
+    "sgbd": "Firebird 3.0 (ODS 12.3)",
+    "formato": ".FDB",
+    "observacao": "Firebird 3.0 (ODS 12.3), 107 tabelas. NAO tem tabela CLIENTES: cliente e fornecedor moram juntos em ENTIDADE (igual MODERNIZA). O nome do produto e a coluna ESPECI (especificacao), nao DESCRICAO. LOCAL_PRODUTO e prateleira, nao nome. Steps gerados pela MIA e compilados, mas SEM regra de negocio da origem (INATIVO, ENTIDADE, MOEDA nao tratados)."
+  },
+  "estado": "mapeado_pela_mia_aguardando_revisao",
+  "entidades_suportadas": [
+    "cliente",
+    "produto"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "ACESSO_GRUPO",
+    "BARRAS",
+    "CATEGORIAS",
+    "CIDADES",
+    "ENTIDADE",
+    "ESTOQUE",
+    "ESTOQUE_ANT",
+    "ESTOQUE_EXCLU",
+    "FRECEB",
+    "FRECEB_DELIVERY",
+    "GRUPO_FUNC",
+    "GRUPO_PROD",
+    "NCM",
+    "NFENT_PAGAR",
+    "PAGAR",
+    "PRODUTOS",
+    "RECEBER",
+    "REFER_FORNEC",
+    "TIPOPRODUTO"
+  ],
+  "total_tabelas": 107,
+  "fonte": "schema_lido_de_base_real_2026-08-26"
+}

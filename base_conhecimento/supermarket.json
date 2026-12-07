@@ -1,0 +1,355 @@
+{
+  "sistema": "supermarket",
+  "nome_completo": "SUPERMARKET",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../supermarket/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "MySQL",
+    "tabelas": [
+      "LC_SISTEMAS.CST",
+      "SUPERMARKETDB.CLIENTES",
+      "SUPERMARKETDB.FORNECEDORES",
+      "SUPERMARKETDB.MERCADORIAS",
+      "SUPERMARKETDB.MERCADORIAS2"
+    ]
+  },
+  "entidades": {
+    "categoria": {
+      "origem_tabela": "supermarketdb.mercadorias",
+      "destino_tabela": "lc_sistemas.categoria",
+      "campos": {
+        "distinct": {
+          "origem": "supermarketdb.mercadorias.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "supermarketdb.clientes",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "codcli": {
+          "origem": "supermarketdb.clientes.codcli",
+          "sinonimos": [
+            "CODCLI"
+          ],
+          "tipo": "texto"
+        },
+        "cliente": {
+          "origem": "supermarketdb.clientes.cliente",
+          "sinonimos": [
+            "CLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "cpfcgc": {
+          "origem": "supermarketdb.clientes.cpfcgc",
+          "sinonimos": [
+            "CPFCGC"
+          ],
+          "tipo": "texto"
+        },
+        "fone": {
+          "origem": "supermarketdb.clientes.fone",
+          "sinonimos": [
+            "FONE"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "supermarketdb.clientes.endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "supermarketdb.clientes.bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "supermarketdb.clientes.cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "estado": {
+          "origem": "supermarketdb.clientes.estado",
+          "sinonimos": [
+            "ESTADO"
+          ],
+          "tipo": "texto"
+        },
+        "datanasc": {
+          "origem": "supermarketdb.clientes.datanasc",
+          "sinonimos": [
+            "DATANASC"
+          ],
+          "tipo": "texto"
+        },
+        "datacad": {
+          "origem": "supermarketdb.clientes.datacad",
+          "sinonimos": [
+            "DATACAD"
+          ],
+          "tipo": "texto"
+        },
+        "obs": {
+          "origem": "supermarketdb.clientes.obs",
+          "sinonimos": [
+            "OBS"
+          ],
+          "tipo": "texto"
+        },
+        "ci": {
+          "origem": "supermarketdb.clientes.ci",
+          "sinonimos": [
+            "CI"
+          ],
+          "tipo": "texto"
+        },
+        "ci_orgao": {
+          "origem": "supermarketdb.clientes.ci_orgao",
+          "sinonimos": [
+            "CI_ORGAO"
+          ],
+          "tipo": "texto"
+        },
+        "ci_emissao": {
+          "origem": "supermarketdb.clientes.ci_emissao",
+          "sinonimos": [
+            "CI_EMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "supermarketdb.clientes.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "pai": {
+          "origem": "supermarketdb.clientes.pai",
+          "sinonimos": [
+            "PAI"
+          ],
+          "tipo": "texto"
+        },
+        "mae": {
+          "origem": "supermarketdb.clientes.mae",
+          "sinonimos": [
+            "MAE"
+          ],
+          "tipo": "texto"
+        },
+        "estcivil": {
+          "origem": "supermarketdb.clientes.estcivil",
+          "sinonimos": [
+            "ESTCIVIL"
+          ],
+          "tipo": "texto"
+        },
+        "conjuge": {
+          "origem": "supermarketdb.clientes.conjuge",
+          "sinonimos": [
+            "CONJUGE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cst_cfop": {
+      "origem_tabela": "lc_sistemas.cst",
+      "destino_tabela": "lc_sistemas.cst_cfop",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.cst.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "codigotributario": {
+          "origem": "lc_sistemas.cst.codigotributario",
+          "sinonimos": [
+            "CODIGOTRIBUTARIO"
+          ],
+          "tipo": "texto"
+        },
+        "tabela": {
+          "origem": "lc_sistemas.cst.tabela",
+          "sinonimos": [
+            "TABELA"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "supermarketdb.fornecedores",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "codforn": {
+          "origem": "supermarketdb.fornecedores.codforn",
+          "sinonimos": [
+            "CODFORN"
+          ],
+          "tipo": "texto"
+        },
+        "fornecedor": {
+          "origem": "supermarketdb.fornecedores.fornecedor",
+          "sinonimos": [
+            "FORNECEDOR"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "supermarketdb.fornecedores.endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "supermarketdb.fornecedores.cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "estado": {
+          "origem": "supermarketdb.fornecedores.estado",
+          "sinonimos": [
+            "ESTADO"
+          ],
+          "tipo": "texto"
+        },
+        "fone": {
+          "origem": "supermarketdb.fornecedores.fone",
+          "sinonimos": [
+            "FONE"
+          ],
+          "tipo": "texto"
+        },
+        "contato": {
+          "origem": "supermarketdb.fornecedores.contato",
+          "sinonimos": [
+            "CONTATO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "supermarketdb.mercadorias",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "codun": {
+          "origem": "supermarketdb.mercadorias.codun",
+          "sinonimos": [
+            "CODUN"
+          ],
+          "tipo": "texto"
+        },
+        "nomeun": {
+          "origem": "supermarketdb.mercadorias.nomeun",
+          "sinonimos": [
+            "NOMEUN"
+          ],
+          "tipo": "texto"
+        },
+        "vendaun": {
+          "origem": "supermarketdb.mercadorias.vendaun",
+          "sinonimos": [
+            "VENDAUN"
+          ],
+          "tipo": "texto"
+        },
+        "custoun": {
+          "origem": "supermarketdb.mercadorias.custoun",
+          "sinonimos": [
+            "CUSTOUN"
+          ],
+          "tipo": "texto"
+        },
+        "estoqueun": {
+          "origem": "supermarketdb.mercadorias.estoqueun",
+          "sinonimos": [
+            "ESTOQUEUN"
+          ],
+          "tipo": "texto"
+        },
+        "compra": {
+          "origem": "supermarketdb.mercadorias.compra",
+          "sinonimos": [
+            "COMPRA"
+          ],
+          "tipo": "texto"
+        },
+        "codforn": {
+          "origem": "supermarketdb.mercadorias.codforn",
+          "sinonimos": [
+            "CODFORN"
+          ],
+          "tipo": "texto"
+        },
+        "depart": {
+          "origem": "supermarketdb.mercadorias.depart",
+          "sinonimos": [
+            "DEPART"
+          ],
+          "tipo": "texto"
+        },
+        "quantmin": {
+          "origem": "supermarketdb.mercadorias.quantmin",
+          "sinonimos": [
+            "QUANTMIN"
+          ],
+          "tipo": "texto"
+        },
+        "ipi": {
+          "origem": "supermarketdb.mercadorias.ipi",
+          "sinonimos": [
+            "IPI"
+          ],
+          "tipo": "texto"
+        },
+        "lucroun": {
+          "origem": "supermarketdb.mercadorias.lucroun",
+          "sinonimos": [
+            "LUCROUN"
+          ],
+          "tipo": "texto"
+        },
+        "tipoun": {
+          "origem": "supermarketdb.mercadorias.tipoun",
+          "sinonimos": [
+            "TIPOUN"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "supermarketdb.mercadorias2",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "tipoun": {
+          "origem": "supermarketdb.mercadorias2.tipoun",
+          "sinonimos": [
+            "TIPOUN"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

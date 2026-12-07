@@ -1,0 +1,39 @@
+{
+  "sistema": "better",
+  "nome_completo": "BETTER",
+  "chave_no_portal": "better",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.better",
+  "origem": {
+    "sgbd": "sqlserver",
+    "schema": "dbo",
+    "banco_no_container": "better",
+    "observacao": "SQL Server restaurado em container Docker (.bak/.mdf).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "dbo"
+  ],
+  "steps": [
+    "BetterCategoriaStep",
+    "BetterCestStep",
+    "BetterCidadeResolver",
+    "BetterClienteStep",
+    "BetterFabricanteStep",
+    "BetterFornecedorStep",
+    "BetterNcmStep",
+    "BetterProdutoStep",
+    "BetterUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

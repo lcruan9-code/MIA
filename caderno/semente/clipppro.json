@@ -1,0 +1,53 @@
+{
+  "sistema": "clipppro",
+  "nome_completo": "CLIPPPRO",
+  "chave_no_portal": "clipppro",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.clipppro",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "tb_cli_pf",
+    "tb_cli_pj",
+    "tb_cliente",
+    "tb_conta_pagar",
+    "tb_conta_receber",
+    "tb_ctapag_baixa",
+    "tb_ctarec_baixa",
+    "tb_est_grupo",
+    "tb_est_identificador",
+    "tb_est_produto",
+    "tb_est_subgrupo",
+    "tb_estoque",
+    "tb_fornecedor",
+    "tb_lote",
+    "tb_uni_medida"
+  ],
+  "steps": [
+    "ClipProCategoriaStep",
+    "ClipProCestStep",
+    "ClipProClienteStep",
+    "ClipProCstCfopStep",
+    "ClipProFornecedorStep",
+    "ClipProLoteStep",
+    "ClipProNcmStep",
+    "ClipProPagarStep",
+    "ClipProProdutoStep",
+    "ClipProReceberStep",
+    "ClipProSubcategoriaStep",
+    "ClipProUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

@@ -1,0 +1,39 @@
+{
+  "sistema": "gdoor",
+  "nome_completo": "GDOOR",
+  "chave_no_portal": "gdoor",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.gdoor",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "codigo_barras",
+    "com",
+    "referencia",
+    "string"
+  ],
+  "steps": [
+    "GdoorCategoriaStep",
+    "GdoorCestStep",
+    "GdoorClienteStep",
+    "GdoorFornecedorStep",
+    "GdoorNcmStep",
+    "GdoorPagarStep",
+    "GdoorProdutoStep",
+    "GdoorReceberStep",
+    "GdoorUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

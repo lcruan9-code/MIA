@@ -1,0 +1,55 @@
+{
+  "sistema": "paiva",
+  "entidades_pedidas": [
+    "fornecedor"
+  ],
+  "arquivos_gerados": [
+    "PaivaFornecedorStep.java"
+  ],
+  "mapeamento": {
+    "ENTIDADE": {
+      "entidade": "fornecedor",
+      "mapeados": {
+        "NOME": "nome",
+        "NOMEFANTAS": "apelido",
+        "CNPJ": "cpf_cnpj",
+        "EMAIL": "email",
+        "FONECOMERC": "telefone",
+        "COD_CIDADE01": "cidade",
+        "END01": "logradouro",
+        "CEP01": "cep",
+        "UF01": "estado",
+        "NUM01": "numero"
+      },
+      "campos_do_lc_sem_origem": [
+        "bairro",
+        "codigo"
+      ]
+    }
+  },
+  "perguntas_para_o_usuario": [
+    {
+      "tabela": "ENTIDADE",
+      "entidade": "fornecedor",
+      "campo_do_lc": "bairro",
+      "pergunta": "O campo 'bairro' do LC ficou sem origem em ENTIDADE. Qual coluna serve? (ou deixo vazio)",
+      "colunas_candidatas": [
+        "CONTROLE",
+        "CNPF",
+        "RG",
+        "IE",
+        "IM",
+        "CONTATO"
+      ]
+    },
+    {
+      "tabela": "ENTIDADE",
+      "entidade": "fornecedor",
+      "campo_do_lc": "codigo",
+      "pergunta": "O campo 'codigo' do LC ficou sem origem em ENTIDADE. Qual coluna serve? (ou deixo vazio)",
+      "colunas_candidatas": [
+        "CODIGOGRUP"
+      ]
+    }
+  ]
+}

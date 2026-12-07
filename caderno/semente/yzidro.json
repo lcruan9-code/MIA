@@ -1,0 +1,44 @@
+{
+  "sistema": "yzidro",
+  "nome_completo": "YZIDRO",
+  "chave_no_portal": "yzidro",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.yzidro",
+  "origem": {
+    "sgbd": "postgres",
+    "schema": "public",
+    "banco_no_container": "postgres",
+    "observacao": "PostgreSQL restaurado em container Docker (pg_restore).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "public"
+  ],
+  "steps": [
+    "YzidroCategoriaStep",
+    "YzidroClienteStep",
+    "YzidroCstCfopStep",
+    "YzidroEstadoStep",
+    "YzidroFabricanteStep",
+    "YzidroFornecedorStep",
+    "YzidroNcmStep",
+    "YzidroPagarStep",
+    "YzidroProdutoStep",
+    "YzidroReceberStep",
+    "YzidroSubcategoriaStep",
+    "YzidroUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

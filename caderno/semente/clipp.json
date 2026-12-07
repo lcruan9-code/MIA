@@ -1,0 +1,42 @@
+{
+  "sistema": "clipp",
+  "nome_completo": "CLIPP",
+  "chave_no_portal": "clipp",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.clipp",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "tb_cli_pf",
+    "tb_cli_pj",
+    "tb_cliente",
+    "tb_est_grupo",
+    "tb_est_produto",
+    "tb_est_subgrupo",
+    "tb_estoque",
+    "tb_fornecedor",
+    "tb_uni_medida"
+  ],
+  "steps": [
+    "ClippCategoriaStep",
+    "ClippCestStep",
+    "ClippClienteStep",
+    "ClippCstCfopStep",
+    "ClippFornecedorStep",
+    "ClippNcmStep",
+    "ClippProdutoStep",
+    "ClippSubcategoriaStep",
+    "ClippUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

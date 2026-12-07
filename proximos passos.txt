@@ -1,0 +1,45 @@
+ Gargalo 1: Falta o "Loop Fechado de Auto-Correção em Runtime" (Self-Healing)
+Como funciona hoje: A MIA já tem auto-correção na compilação (javac). Se um step não compila, ela isola o arquivo para salvar os outros.
+Onde quebra: Quando o código compila perfeitamente, mas falha em runtime dentro do worker (ex.: Data truncation no telefone, Foreign key violation, NULL not allowed, ou o pior cenário: erros=0 mas inseridos=0 porque o WHERE filtrou tudo).
+O que falta:
+A MIA precisa ler o log detalhado do worker (logs-migracoes/<job_id>.log) automaticamente ao detectar falha.
+Extrair a linha exata da exceção JDBC e o registro que quebrou.
+Diagnosticar a causa (ex.: "A coluna cli_fone veio com 25 caracteres e a coluna destino só aceita 20").
+Modificar o Java gerado em syspdv/gerado/<sistema>, recompilar e redisparar o job sozinha, informando ao usuário: "Identifiquei que a coluna de telefone estourou o limite. Ajustei o sanitizador para truncar em 20 dígitos e reiniciei a migração."
+🔴 Gargalo 2: Normalização Relacional e Resolução Topológica Automática
+Como funciona hoje: A ordem dos steps ainda é relativamente fixa ou inspirada na tabela LcSchema.TABLE_ORDER.
+Onde quebra: Em sistemas legados com dados normalizados em cadeia (ex.: CLIENTE → ENDERECO → BAIRRO → CIDADE, ou PRODUTO → ESTOQUE_LOCAL → GRADE).
+O que falta:
+Implementar de fato o domain/ordenacao/topologico.py baseado em grafo direcionado acíclico (DAG).
+Quando uma entidade depende de JOINs em 2 ou 3 tabelas de origem para montar um único registro no LC Sistemas, a MIA precisa montar o SQL de extração com os LEFT JOIN corretos a partir da ferramenta seguir_relacionamentos.
+🔴 Gargalo 3: Heterogeneidade de Drivers e Ingestão de Schemas (Multi-SGBD)
+Como funciona hoje: Para planilhas Excel (openpyxl) e dumps .sql de MySQL (via regex de DDL), a MIA extrai schema muito rápido. Porém, para bancos Firebird (.fdb/.fbk), PostgreSQL (.backup) e SQL Server (.mdf), ela frequentemente esbarra em incompatibilidade de bibliotecas locais, versões de ODS do Firebird (2.5 vs 3.0 vs 4.0) ou dependência de DLLs nativas (fbclient.dll).
+O que falta:
+Padronizar um extrator de schema/amostra que use o próprio worker-java como "sidecar de conexão" via endpoint HTTP (ex.: POST /api/schema/extrair), aproveitando que o worker já tem todos os drivers JDBC (Jaybird, PostgreSQL, MSSQL, Connector/J) e containers configurados.
+🔴 Gargalo 4: A Regra do "Falso Sucesso" (erros=0 não é sucesso)
+Problema: Em sistemas de migração legados, um step pode terminar com 0 erros porque todos os registros foram rejeitados por um filtro if (rs.getString("STATUS").equals("A")) ou caíram em catch (Exception e) { ignorados++; }. O usuário acha que deu certo, mas a tabela destino está vazia.
+O que falta:
+Trava de integridade estatística obrigatória: Se registros_lidos > 0 e registros_inseridos == 0, a MIA deve classificar o status como FALHA CRÍTICA, nunca dar como concluído, e investigar o motivo do descarte.
+🔴 Gargalo 5: Concluir o Bootstrap da Base de Conhecimento
+Como está: Vocês já estruturaram host.json, excel.json e gdoor.json.
+O que falta:
+Concluir o bootstrap dos 26 sistemas restantes (seguindo docs/BOOTSTRAP_SISTEMA.md).
+Cada sistema adicionado na base de conhecimento aumenta drasticamente a taxa de acerto heurístico do sistema #30 (o sistema inédito), pois o vocabulário de sinônimos (dicionario.json) fica muito mais rico.
+4. Plano de Ação Recomendado (Roadmap para Perfeição)
+Se fôssemos priorizar os próximos passos para colocar a MIA no estado da arte, a ordem ideal seria:
+
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASSO 1: Trava de Validação de Volume e Falso Sucesso                  │
+│ • Validar lidos vs inseridos; alertar se inseridos == 0                │
+├────────────────────────────────────────────────────────────────────────┤
+│ PASSO 2: Loop de Auto-Correção de Runtime (Self-Healing)               │
+│ • Captura de logs de erro do worker -> Ajuste do Java -> Recompilação  │
+├────────────────────────────────────────────────────────────────────────┤
+│ PASSO 3: Resolução de JOINs Complexos para Tabelas Normalizadas        │
+│ • Integrar `seguir_relacionamentos` no gerador de steps Java           │
+├────────────────────────────────────────────────────────────────────────┤
+│ PASSO 4: Bootstrap Contínuo dos Sistemas Restantes (1 por 1)           │
+│ • Expandir o dicionário vivo com os 26 pacotes do worker               │
+└────────────────────────────────────────────────────────────────────────┘

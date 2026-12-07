@@ -1,0 +1,43 @@
+{
+  "sistema": "prodo",
+  "nome_completo": "PRODO",
+  "chave_no_portal": "prodo",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.prodo",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "cpagar",
+    "creceber",
+    "grupo",
+    "marca",
+    "pessoa"
+  ],
+  "steps": [
+    "ProdoCategoriaStep",
+    "ProdoCestStep",
+    "ProdoClienteStep",
+    "ProdoCstCfopStep",
+    "ProdoFabricanteStep",
+    "ProdoFornecedorStep",
+    "ProdoNcmStep",
+    "ProdoPagarStep",
+    "ProdoProdutoStep",
+    "ProdoReceberStep",
+    "ProdoUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

@@ -1,0 +1,15 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+httpx>=0.27
+python-dotenv>=1.0
+pydantic>=2.9
+openpyxl>=3.1
+
+# Busca semantica no caderno (RAG). fastembed roda ONNX localmente: nao gasta
+# token, nao depende do gateway. Se o modelo nao baixar, embeddings.py cai
+# sozinho num embedder lexico — a MIA nao para por causa disso.
+fastembed>=0.8
+numpy>=2.0
+
+# Motor de inferencia (domain/application/infrastructure) — pacote irmao na raiz do mia/
+-e ..

@@ -1,0 +1,261 @@
+{
+  "sistema": "excel",
+  "nome_completo": "Excel (importador genérico)",
+  "fonte": "chaves reais lidas por ExcelValores.campo() em ExcelProdutoStep/ExcelClienteStep/ExcelReceberStep",
+  "papel": "dicionario_importador",
+  "origem": {
+    "sgbd": "Excel",
+    "tabelas": ["produtos", "clientes", "receber"]
+  },
+  "entidades": {
+    "produto": {
+      "sinonimos": ["produtos", "produto", "itens", "mercadoria"],
+      "destino_tabela": "lc_sistemas.produto",
+      "depende_de": ["ncm", "cest", "categoria", "fabricante", "unidade"],
+      "campos": {
+        "nome": {
+          "sinonimos": ["nome", "produto", "item"],
+          "tipo": "texto",
+          "peso": 1.0
+        },
+        "codigo": {
+          "sinonimos": ["codigo", "cod", "codigo_interno"],
+          "tipo": "texto",
+          "peso": 0.9
+        },
+        "codigo_barras": {
+          "sinonimos": ["codigo_barras", "barras", "gtin", "ean"],
+          "tipo": "texto",
+          "peso": 0.85
+        },
+        "referencia": {
+          "sinonimos": ["referencia", "ref"],
+          "tipo": "texto",
+          "peso": 0.8
+        },
+        "descricao": {
+          "sinonimos": ["descricao", "desc"],
+          "tipo": "texto",
+          "peso": 0.9
+        },
+        "preco_custo": {
+          "sinonimos": ["preco_custo", "custo", "valor_custo", "valor_compra"],
+          "tipo": "decimal",
+          "sanitizacao": "valor_monetario",
+          "peso": 0.95
+        },
+        "preco_venda": {
+          "sinonimos": ["preco_venda", "preco", "valor_venda", "pv"],
+          "tipo": "decimal",
+          "sanitizacao": "valor_monetario",
+          "peso": 1.0
+        },
+        "preco_venda2": {
+          "sinonimos": ["preco_venda2", "preco2", "pv2"],
+          "tipo": "decimal",
+          "sanitizacao": "valor_monetario",
+          "peso": 0.8
+        },
+        "estoque": {
+          "sinonimos": ["estoque", "qtd", "quantidade", "saldo"],
+          "tipo": "decimal",
+          "peso": 0.9
+        },
+        "ncm": {
+          "sinonimos": ["ncm"],
+          "tipo": "texto",
+          "sanitizacao": "remover_pontuacao",
+          "peso": 1.0
+        },
+        "cest": {
+          "sinonimos": ["cest"],
+          "tipo": "texto",
+          "sanitizacao": "remover_pontuacao",
+          "peso": 0.9
+        },
+        "cst": {
+          "sinonimos": ["cst", "situacao_tributaria"],
+          "tipo": "texto",
+          "peso": 0.8
+        },
+        "pis": {
+          "sinonimos": ["pis", "cst_pis"],
+          "tipo": "texto",
+          "peso": 0.7
+        },
+        "pis_aliquota": {
+          "sinonimos": ["pis_aliquota", "aliq_pis"],
+          "tipo": "decimal",
+          "peso": 0.7
+        },
+        "cofins": {
+          "sinonimos": ["cofins", "cst_cofins"],
+          "tipo": "texto",
+          "peso": 0.7
+        },
+        "cofins_aliquota": {
+          "sinonimos": ["cofins_aliquota", "aliq_cofins"],
+          "tipo": "decimal",
+          "peso": 0.7
+        },
+        "categoria": {
+          "sinonimos": ["categoria", "grupo", "secao"],
+          "tipo": "texto",
+          "peso": 0.8
+        },
+        "fabricante": {
+          "sinonimos": ["fabricante", "marca"],
+          "tipo": "texto",
+          "peso": 0.8
+        },
+        "unidade": {
+          "sinonimos": ["unidade", "un", "und"],
+          "tipo": "texto",
+          "peso": 0.85
+        },
+        "balanca": {
+          "sinonimos": ["balanca", "pesavel"],
+          "tipo": "texto",
+          "peso": 0.6
+        }
+      }
+    },
+    "cliente": {
+      "sinonimos": ["clientes", "cliente"],
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "codigo": {
+          "sinonimos": ["codigo", "cod", "codigo_cliente"],
+          "tipo": "texto",
+          "peso": 0.8
+        },
+        "nome": {
+          "sinonimos": ["nome", "razao_social", "cliente"],
+          "tipo": "texto",
+          "peso": 1.0
+        },
+        "apelido": {
+          "sinonimos": ["apelido", "fantasia", "nome_fantasia"],
+          "tipo": "texto",
+          "peso": 0.7
+        },
+        "cpf_cnpj": {
+          "sinonimos": ["cpf_cnpj", "cpf", "cnpj", "documento", "cpf/cnpj"],
+          "tipo": "texto",
+          "sanitizacao": "remover_pontuacao",
+          "peso": 0.95
+        },
+        "tipo": {
+          "sinonimos": ["tipo", "tipo_pessoa", "fisica_juridica"],
+          "tipo": "texto",
+          "peso": 0.6
+        },
+        "logradouro": {
+          "sinonimos": ["logradouro", "endereco", "rua"],
+          "tipo": "texto",
+          "peso": 0.85
+        },
+        "numero": {
+          "sinonimos": ["numero", "nro", "num"],
+          "tipo": "texto",
+          "peso": 0.7
+        },
+        "complemento": {
+          "sinonimos": ["complemento", "compl"],
+          "tipo": "texto",
+          "peso": 0.6
+        },
+        "referencia": {
+          "sinonimos": ["referencia", "ponto_referencia"],
+          "tipo": "texto",
+          "peso": 0.6
+        },
+        "bairro": {
+          "sinonimos": ["bairro"],
+          "tipo": "texto",
+          "peso": 0.9
+        },
+        "cidade": {
+          "sinonimos": ["cidade", "municipio"],
+          "tipo": "texto",
+          "peso": 0.9
+        },
+        "estado": {
+          "sinonimos": ["estado", "uf"],
+          "tipo": "texto",
+          "peso": 0.9
+        },
+        "cep": {
+          "sinonimos": ["cep"],
+          "tipo": "texto",
+          "sanitizacao": "remover_pontuacao",
+          "peso": 0.8
+        },
+        "telefone": {
+          "sinonimos": ["telefone", "fone", "celular", "whatsapp"],
+          "tipo": "texto",
+          "sanitizacao": "telefone",
+          "peso": 0.9
+        },
+        "email": {
+          "sinonimos": ["email", "e_mail"],
+          "tipo": "texto",
+          "peso": 0.8
+        },
+        "ativo": {
+          "sinonimos": ["ativo", "situacao", "status"],
+          "tipo": "texto",
+          "peso": 0.5
+        }
+      }
+    },
+    "receber": {
+      "sinonimos": ["receber", "contas_receber", "parcelas"],
+      "destino_tabela": "lc_sistemas.receber",
+      "depende_de": ["cliente"],
+      "campos": {
+        "cliente_codigo": {
+          "sinonimos": ["cliente_codigo", "codigo_cliente", "cod_cliente"],
+          "tipo": "texto",
+          "peso": 1.0
+        },
+        "cliente_nome": {
+          "sinonimos": ["cliente_nome", "nome_cliente", "cliente"],
+          "tipo": "texto",
+          "peso": 0.9
+        },
+        "valor": {
+          "sinonimos": ["valor", "valor_parcela", "valor_original"],
+          "tipo": "decimal",
+          "sanitizacao": "valor_monetario",
+          "peso": 1.0
+        },
+        "documento": {
+          "sinonimos": ["documento", "n_documento", "numero_documento"],
+          "tipo": "texto",
+          "peso": 0.85
+        },
+        "parcela": {
+          "sinonimos": ["parcela", "n_parcela"],
+          "tipo": "texto",
+          "peso": 0.7
+        },
+        "emissao": {
+          "sinonimos": ["emissao", "data_emissao", "dt_emissao"],
+          "tipo": "data",
+          "peso": 0.8
+        },
+        "vencimento": {
+          "sinonimos": ["vencimento", "data_vencimento", "dt_vencimento", "vencto"],
+          "tipo": "data",
+          "peso": 0.95
+        },
+        "obs": {
+          "sinonimos": ["obs", "observacao", "historico"],
+          "tipo": "texto",
+          "peso": 0.5
+        }
+      }
+    }
+  }
+}

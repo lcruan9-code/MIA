@@ -1,0 +1,46 @@
+{
+  "sistema": "_protocolo_validacao",
+  "titulo": "Protocolo de validacao de migracao (da skill orquestrador-migracao)",
+  "fonte": ".claude/skills/orquestrador-migracao/SKILL.md",
+  "quando_usar": "Sempre que uma migracao terminar, ANTES de dizer ao usuario que deu certo.",
+  "fontes_de_verdade": [
+    "O .txt de regras enviado junto com o banco (mapeamento origem -> destino).",
+    "banco_novo.sql (schema de destino).",
+    "O pacote Java do sistema no worker."
+  ],
+  "proibido": [
+    "Inferir regra de mapeamento fora do .txt.",
+    "Copiar SQL de outro sistema.",
+    "Inventar coluna ou transformacao.",
+    "Aprovar migracao com erro estrutural."
+  ],
+  "criterios": {
+    "5.1_estrutura_BLOQUEANTE": {
+      "regra": "Toda coluna de INSERT INTO existe em banco_novo.sql.",
+      "como_verificar": "ferramenta validar_estrutura_da_migracao(job_id)",
+      "se_falhar": "BLOQUEIA. Nao apresente como aprovada: o import falha na maquina do cliente."
+    },
+    "5.2_dados": {
+      "regra": "fit(valor, N) em VARCHAR; limparTelefone(x,14) em telefone/celular/fax; nenhum campo obrigatorio do destino vazio.",
+      "como_verificar": "revisao do step gerado + amostras de erro do log"
+    },
+    "5.3_integridade": {
+      "regra": "FKs resolvidas por mapa (ctx.setMapaCliente/Fornecedor); sem duplicidade indevida (DISTINCT na origem).",
+      "como_verificar": "revisao do step"
+    },
+    "5.4_execucao": {
+      "regra": "Nenhum step FALHOU; erros=0; inseridos > 0 onde a origem tem dado.",
+      "como_verificar": "resumo_dos_steps de consultar_status_migracao",
+      "atencao": "erros=0 NAO e' sucesso. Entidade com ignorados>0 e inseridos=0 entrou VAZIA — avise."
+    }
+  },
+  "formato_de_erro": {
+    "step": "NomeStep",
+    "tabela": "nome_tabela",
+    "registro": "codigo_origem",
+    "erro": "mensagem",
+    "tipo": "estrutura | dado | integridade"
+  },
+  "aprovacao_final": "So' aprove quando: estrutura sem erro novo, nenhum step falhou, erros=0, e nenhuma entidade entrou vazia. Qualquer um desses pendente = nao aprovada.",
+  "camada_2_pendente": "Contagem real origem x destino ainda NAO existe. Depois do pg_restore o container e' derrubado. Ate a Camada 2 existir, 'inseridos coerentes' e' sanidade (nao-zero, sem colapso), nao diff exato. Diga isso ao usuario em vez de prometer conferencia total."
+}

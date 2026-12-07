@@ -1,0 +1,52 @@
+{
+  "sistema": "gfil",
+  "nome_completo": "GFIL",
+  "chave_no_portal": "gfil",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.gfil",
+  "origem": {
+    "sgbd": "Firebird",
+    "observacao": "Firebird com cadeado de ROLE SYSDBA (login falha com ISC 335545106 mesmo com o arquivo intacto). O worker ja' RESOLVE isso desde a atualizacao de 2026: GfilConexao.conectarEmbedded abre em modo embedded como o dono (GFILMASTER), sem servidor, sem GUI e sem senha do fornecedor. NAO peca .fbk nem a pasta de instalacao por causa desse erro — a migracao funciona. Se a SUA leitura de schema falhar no login, diga que e' limitacao da leitura previa, nao impedimento para migrar.",
+    "usuario_embedded": "GFILMASTER"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "categorias",
+    "clientes",
+    "contaspagar",
+    "contasreceber",
+    "filial",
+    "fornecedores",
+    "grupos_tributacao",
+    "marcas",
+    "mon$database",
+    "precos_prod_serv",
+    "prods_estoq_imp_outr",
+    "produtos"
+  ],
+  "steps": [
+    "GfilCategoriaStep",
+    "GfilCestStep",
+    "GfilClienteStep",
+    "GfilFabricanteStep",
+    "GfilFornecedorStep",
+    "GfilGrupoTributacaoStep",
+    "GfilNcmStep",
+    "GfilPagarStep",
+    "GfilProdutoStep",
+    "GfilReceberStep",
+    "GfilStepBase",
+    "GfilUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

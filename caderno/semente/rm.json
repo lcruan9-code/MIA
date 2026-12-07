@@ -1,0 +1,40 @@
+{
+  "sistema": "rm",
+  "nome_completo": "RM",
+  "chave_no_portal": "rm",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.rm",
+  "origem": {
+    "sgbd": "sqlserver",
+    "schema": "dbo",
+    "banco_no_container": "rm",
+    "observacao": "SQL Server restaurado em container Docker (.bak/.mdf).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "dbo"
+  ],
+  "steps": [
+    "RmCestStep",
+    "RmCidadeResolver",
+    "RmClienteStep",
+    "RmCstCfopStep",
+    "RmFornecedorStep",
+    "RmNcmStep",
+    "RmPagarStep",
+    "RmProdutoStep",
+    "RmReceberStep",
+    "RmUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

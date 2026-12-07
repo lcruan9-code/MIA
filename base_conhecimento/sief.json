@@ -1,0 +1,340 @@
+{
+  "sistema": "sief",
+  "nome_completo": "SIEF",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../sief/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "Firebird",
+    "tabelas": [
+      "CLIENTES",
+      "FORNECEDORES",
+      "LC_SISTEMAS.SUBCATEGORIA",
+      "LC_SISTEMAS.UNIDADE",
+      "PRODUTOS"
+    ]
+  },
+  "entidades": {
+    "categoria": {
+      "origem_tabela": "PRODUTOS",
+      "destino_tabela": "lc_sistemas.categoria",
+      "campos": {
+        "distinct": {
+          "origem": "PRODUTOS.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "CLIENTES",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "codigo": {
+          "origem": "CLIENTES.CODIGO",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj_cpf": {
+          "origem": "CLIENTES.CNPJ_CPF",
+          "sinonimos": [
+            "CNPJ_CPF"
+          ],
+          "tipo": "texto"
+        },
+        "nomefantasia": {
+          "origem": "CLIENTES.NOMEFANTASIA",
+          "sinonimos": [
+            "NOMEFANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "nomerazaosocial": {
+          "origem": "CLIENTES.NOMERAZAOSOCIAL",
+          "sinonimos": [
+            "NOMERAZAOSOCIAL"
+          ],
+          "tipo": "texto"
+        },
+        "logradouro": {
+          "origem": "CLIENTES.LOGRADOURO",
+          "sinonimos": [
+            "LOGRADOURO"
+          ],
+          "tipo": "texto"
+        },
+        "inscricaoestadual": {
+          "origem": "CLIENTES.INSCRICAOESTADUAL",
+          "sinonimos": [
+            "INSCRICAOESTADUAL"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "CLIENTES.NUMERO",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "CLIENTES.BAIRRO",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "CLIENTES.CIDADE",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "CLIENTES.UF",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "CLIENTES.CEP",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "fone1": {
+          "origem": "CLIENTES.FONE1",
+          "sinonimos": [
+            "FONE1"
+          ],
+          "tipo": "texto"
+        },
+        "fone2": {
+          "origem": "CLIENTES.FONE2",
+          "sinonimos": [
+            "FONE2"
+          ],
+          "tipo": "texto"
+        },
+        "fone3": {
+          "origem": "CLIENTES.FONE3",
+          "sinonimos": [
+            "FONE3"
+          ],
+          "tipo": "texto"
+        },
+        "email": {
+          "origem": "CLIENTES.EMAIL",
+          "sinonimos": [
+            "EMAIL"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "FORNECEDORES",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "cnpj": {
+          "origem": "FORNECEDORES.CNPJ",
+          "sinonimos": [
+            "CNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "nomefantasia": {
+          "origem": "FORNECEDORES.NOMEFANTASIA",
+          "sinonimos": [
+            "NOMEFANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "nomerazaosocial": {
+          "origem": "FORNECEDORES.NOMERAZAOSOCIAL",
+          "sinonimos": [
+            "NOMERAZAOSOCIAL"
+          ],
+          "tipo": "texto"
+        },
+        "logradouro": {
+          "origem": "FORNECEDORES.LOGRADOURO",
+          "sinonimos": [
+            "LOGRADOURO"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "FORNECEDORES.NUMERO",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "FORNECEDORES.BAIRRO",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "FORNECEDORES.CIDADE",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "FORNECEDORES.UF",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "FORNECEDORES.CEP",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "fone1": {
+          "origem": "FORNECEDORES.FONE1",
+          "sinonimos": [
+            "FONE1"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "PRODUTOS",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "PRODUTOS.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "PRODUTOS",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "id": {
+          "origem": "PRODUTOS.ID",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "referencia": {
+          "origem": "PRODUTOS.REFERENCIA",
+          "sinonimos": [
+            "REFERENCIA"
+          ],
+          "tipo": "texto"
+        },
+        "descricao": {
+          "origem": "PRODUTOS.DESCRICAO",
+          "sinonimos": [
+            "DESCRICAO"
+          ],
+          "tipo": "texto"
+        },
+        "complemento": {
+          "origem": "PRODUTOS.COMPLEMENTO",
+          "sinonimos": [
+            "COMPLEMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "precovenda": {
+          "origem": "PRODUTOS.PRECOVENDA",
+          "sinonimos": [
+            "PRECOVENDA"
+          ],
+          "tipo": "texto"
+        },
+        "precocusto": {
+          "origem": "PRODUTOS.PRECOCUSTO",
+          "sinonimos": [
+            "PRECOCUSTO"
+          ],
+          "tipo": "texto"
+        },
+        "unidade": {
+          "origem": "PRODUTOS.UNIDADE",
+          "sinonimos": [
+            "UNIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "classificacaofiscal": {
+          "origem": "PRODUTOS.CLASSIFICACAOFISCAL",
+          "sinonimos": [
+            "CLASSIFICACAOFISCAL"
+          ],
+          "tipo": "texto"
+        },
+        "grupo": {
+          "origem": "PRODUTOS.GRUPO",
+          "sinonimos": [
+            "GRUPO"
+          ],
+          "tipo": "texto"
+        },
+        "cnpjfornecedor": {
+          "origem": "PRODUTOS.CNPJFORNECEDOR",
+          "sinonimos": [
+            "CNPJFORNECEDOR"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "subcategoria": {
+      "origem_tabela": "lc_sistemas.subcategoria",
+      "destino_tabela": "lc_sistemas.subcategoria",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.subcategoria.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "lc_sistemas.subcategoria.nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "lc_sistemas.unidade",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "descricao": {
+          "origem": "lc_sistemas.unidade.descricao",
+          "sinonimos": [
+            "DESCRICAO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "sistema": "sief",
+  "nome_completo": "SIEF",
+  "chave_no_portal": "sief",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.sief",
+  "origem": {
+    "sgbd": "Firebird (da nota curada, nao do codigo)",
+    "observacao": "Firebird 3.0 (ODS 12) — engine que faltava no worker. Nao tem contas a receber nem a pagar."
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "clientes",
+    "codigos_barras",
+    "estoques",
+    "fornecedores",
+    "produtos",
+    "simples"
+  ],
+  "steps": [
+    "SiefCategoriaStep",
+    "SiefCidadeResolver",
+    "SiefClienteStep",
+    "SiefFornecedorStep",
+    "SiefNcmStep",
+    "SiefProdutoStep",
+    "SiefStepBase",
+    "SiefSubcategoriaStep",
+    "SiefUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

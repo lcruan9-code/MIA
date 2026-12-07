@@ -1,0 +1,16 @@
+[project]
+name = "mia-engine"
+version = "0.1.0"
+description = "MIA — motor de inferencia de migracao (domain/application/infrastructure). Consumido pelo servico agent/app via instalacao editavel."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["domain*", "application*", "infrastructure*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

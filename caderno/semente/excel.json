@@ -1,0 +1,43 @@
+{
+  "sistema": "excel",
+  "nome_completo": "EXCEL",
+  "chave_no_portal": "excel",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.excel",
+  "origem": {
+    "sgbd": "excel",
+    "schema": "",
+    "banco_no_container": "",
+    "observacao": "Planilha Excel, sem banco de origem.",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "receber",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "com",
+    "tributacao"
+  ],
+  "steps": [
+    "ExcelAjusteGeralStep",
+    "ExcelAjustePosStep",
+    "ExcelCategoriaStep",
+    "ExcelCestStep",
+    "ExcelClienteStep",
+    "ExcelCstCfopStep",
+    "ExcelFabricanteStep",
+    "ExcelGrupoTributacaoStep",
+    "ExcelNcmStep",
+    "ExcelProdutoStep",
+    "ExcelReceberStep",
+    "ExcelUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

@@ -1,0 +1,188 @@
+{
+  "sistema": "_worker_parametros",
+  "titulo": "Parametros do worker-java e o que ele resolve sozinho",
+  "fonte": "extraido do codigo Java em C:\\PROJETOS\\Ruan\\NETBENAS - COWORK\\migrador-web-local\\worker-java\\src\\br\\com\\lcsistemas\\syspdv",
+  "regra": "Antes de PERGUNTAR um parametro ao usuario, verifique aqui se o worker ja o resolve sozinho. Parametro com automatico=true so' deve ser perguntado quando o automatico FALHAR.",
+  "parametros": [
+    {
+      "parametro": "ETA_DEFAULT_SEG",
+      "onde": "AppWorker.java",
+      "descricao": "15 min sem histórico",
+      "automatico": false
+    },
+    {
+      "parametro": "cnpjDestino",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "CNPJ de destino — se preenchido, gera UPDATE empresa SET cnpj=... no fim do SQL.",
+      "automatico": false
+    },
+    {
+      "parametro": "count",
+      "onde": "AppWorker.java",
+      "descricao": "quantos bytes estão no ring",
+      "automatico": false
+    },
+    {
+      "parametro": "empresaCnpj",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "default",
+      "automatico": true
+    },
+    {
+      "parametro": "fileStreamPath",
+      "onde": "AppWorker.java",
+      "descricao": "caminho do arquivo gravado em disco pelo streaming parser",
+      "automatico": false
+    },
+    {
+      "parametro": "gerarLcWeb",
+      "onde": "AppWorker.java",
+      "descricao": "checkbox do portal — gera exportacaoTabelas.xml (LC WEB)",
+      "automatico": false
+    },
+    {
+      "parametro": "head",
+      "onde": "AppWorker.java",
+      "descricao": "índice do byte mais antigo no ring",
+      "automatico": false
+    },
+    {
+      "parametro": "msBakPath",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Caminho do .BAK (restore). Se vazio, usa msMdfPath/msLdfPath (attach).",
+      "automatico": false
+    },
+    {
+      "parametro": "msDatabase",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Nome do banco dentro do container (restaurado/anexado).",
+      "automatico": false
+    },
+    {
+      "parametro": "msEdicao",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Edição: \"\" = default do gerenciador (env MSSQL_EDITION, default Express).",
+      "automatico": true
+    },
+    {
+      "parametro": "msMdfPath",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Caminho do .MDF (attach).",
+      "automatico": false
+    },
+    {
+      "parametro": "msPorta",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Porta atribuída em runtime pelo GerenciadorSqlServer (container -> host).",
+      "automatico": false
+    },
+    {
+      "parametro": "msSenha",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Senha do sa — definida em runtime pelo gerenciador (nunca exposta à rede).",
+      "automatico": false
+    },
+    {
+      "parametro": "mysqlBackupPath",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Caminho do arquivo ZIP do dump DIGISAT (.bson.gz na raiz).",
+      "automatico": false
+    },
+    {
+      "parametro": "mysqlOrigemDatabase",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Banco onde o dump foi importado dentro do container (default \"digisat\").",
+      "automatico": true
+    },
+    {
+      "parametro": "mysqlOrigemHost",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Host de conexão (sempre localhost — o container expõe porta no host).",
+      "automatico": false
+    },
+    {
+      "parametro": "mysqlOrigemPorta",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Porta atribuída em runtime pelo GerenciadorDigisat (container -> host).",
+      "automatico": false
+    },
+    {
+      "parametro": "mysqlOrigemSenha",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Senha fixa do root no container efêmero (nunca exposta à rede externa).",
+      "automatico": false
+    },
+    {
+      "parametro": "pastaFirebird",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Caminho para a pasta com as instalações manuais do Firebird (pasta \"FIREBIRD\" do projeto). Se vazio, o GerenciadorFirebird tentará descobrir automaticamente. Se null/vazio, o auto-start é tentado via detecção automática de pastas.",
+      "automatico": false
+    },
+    {
+      "parametro": "pgBackupPath",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Caminho do arquivo de backup PostgreSQL (.backup/.dump custom format).",
+      "automatico": false
+    },
+    {
+      "parametro": "pgDatabase",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Banco onde o schema foi restaurado dentro do container (default \"postgres\").",
+      "automatico": true
+    },
+    {
+      "parametro": "pgHost",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Host de conexão (sempre localhost — o container expõe porta no host).",
+      "automatico": false
+    },
+    {
+      "parametro": "pgPorta",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Porta atribuída em runtime pelo GerenciadorPostgres (container -> host).",
+      "automatico": false
+    },
+    {
+      "parametro": "pgSchema",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Schema dentro do dump a restaurar (ex: \"arpa\"). pg_restore -n <schema>.",
+      "automatico": false
+    },
+    {
+      "parametro": "pgVersao",
+      "onde": "AppWorker.java",
+      "descricao": "override da versão Postgres (vazio = auto-detecta do header)",
+      "automatico": true
+    },
+    {
+      "parametro": "pgVersaoForcada",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Versão forçada da imagem Docker (override). Vazio = auto-detecta do header.",
+      "automatico": true
+    },
+    {
+      "parametro": "sistema",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Identificador do sistema de origem: \"syspdv\", \"gdoor\", \"clipp\", \"sgbr\", etc.",
+      "automatico": false
+    },
+    {
+      "parametro": "sqlOutputPath",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "se preenchido, a engine gera .sql em vez de inserir",
+      "automatico": false
+    },
+    {
+      "parametro": "tabelas",
+      "onde": "AppWorker.java",
+      "descricao": "tabelas selecionadas, separadas por vírgula (opcional — vazio = todas)",
+      "automatico": true
+    },
+    {
+      "parametro": "tipoOrigem",
+      "onde": "config/MigracaoConfig.java",
+      "descricao": "Tipo do banco de origem: \"firebird\" (default) ou \"postgres\". Default \"firebird\" garante que TODO o fluxo existente continue idêntico. Enum aberto (String) para acomodar \"mysql\" como origem no futuro.",
+      "automatico": true
+    }
+  ]
+}

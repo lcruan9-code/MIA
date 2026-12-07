@@ -1,0 +1,97 @@
+{
+  "sistema": "digisat",
+  "nome_completo": "DIGISAT",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../digisat/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "MySQL",
+    "tabelas": [
+      "LC_SISTEMAS.CEST",
+      "LC_SISTEMAS.CST",
+      "LC_SISTEMAS.NCM",
+      "PRODUTOS_SERVICOS"
+    ]
+  },
+  "entidades": {
+    "cest": {
+      "origem_tabela": "lc_sistemas.cest",
+      "destino_tabela": "lc_sistemas.cest",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.cest.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "cest": {
+          "origem": "lc_sistemas.cest.cest",
+          "sinonimos": [
+            "CEST"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cst_cfop": {
+      "origem_tabela": "lc_sistemas.cst",
+      "destino_tabela": "lc_sistemas.cst_cfop",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.cst.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "codigotributario": {
+          "origem": "lc_sistemas.cst.codigotributario",
+          "sinonimos": [
+            "CODIGOTRIBUTARIO"
+          ],
+          "tipo": "texto"
+        },
+        "tabela": {
+          "origem": "lc_sistemas.cst.tabela",
+          "sinonimos": [
+            "TABELA"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "lc_sistemas.ncm",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.ncm.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "codigo": {
+          "origem": "lc_sistemas.ncm.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "produtos_servicos",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "distinct": {
+          "origem": "produtos_servicos.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "sistema": "linkpro",
+  "nome_completo": "LINKPRO",
+  "chave_no_portal": "linkpro",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.linkpro",
+  "origem": {
+    "sgbd": "postgres",
+    "schema": "public",
+    "banco_no_container": "postgres",
+    "observacao": "PostgreSQL restaurado em container Docker (pg_restore).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "cidade",
+    "desconto_condicional_produto",
+    "marca",
+    "prod_cod_barras",
+    "prod_grupo",
+    "prod_subgrupo",
+    "prod_unidade",
+    "produto_setor_estoque"
+  ],
+  "steps": [
+    "LinkProCategoriaStep",
+    "LinkProCestStep",
+    "LinkProCidadeResolver",
+    "LinkProClienteStep",
+    "LinkProCstCfopStep",
+    "LinkProFabricanteStep",
+    "LinkProFornecedorStep",
+    "LinkProNcmStep",
+    "LinkProProdutoStep",
+    "LinkProSubcategoriaStep",
+    "LinkProUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

@@ -1,0 +1,874 @@
+:root {
+  --fundo: #f4f6f8;
+  --superficie: #ffffff;
+  --borda: #dfe4ea;
+  --texto: #1f2933;
+  --texto-suave: #6b7684;
+  --marca: #1f6feb;
+  --marca-suave: #eaf1fd;
+  --ok: #1a7f4b;
+  --alerta: #b45309;
+  --erro: #b42318;
+  --erro-suave: #fef3f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+}
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 4px 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca-mia {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.saude {
+  margin-left: auto;
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--texto-suave);
+  flex: none;
+}
+.ponto.on {
+  background: var(--ok);
+}
+.ponto.off {
+  background: var(--erro);
+}
+
+.conversa {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vazio {
+  margin: auto;
+  text-align: center;
+  color: var(--texto-suave);
+  max-width: 460px;
+}
+.vazio h2 {
+  color: var(--texto);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 18px;
+}
+.sugestao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--texto);
+  cursor: pointer;
+  font-family: inherit;
+}
+.sugestao:hover {
+  border-color: var(--marca);
+  color: var(--marca);
+}
+
+.balao {
+  max-width: 78%;
+  padding: 11px 15px;
+  border-radius: 14px;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+.balao.usuario {
+  align-self: flex-end;
+  background: var(--marca);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  white-space: pre-wrap;
+}
+/* Sem pre-wrap e mais larga: os blocos cuidam do próprio espaçamento, e
+   tabela de mapeamento não cabe em 78%. */
+.balao.mia {
+  align-self: flex-start;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-bottom-left-radius: 4px;
+  max-width: 92%;
+  min-width: 0;
+}
+.balao.falha {
+  align-self: flex-start;
+  background: var(--erro-suave);
+  border: 1px solid #fecdca;
+  color: var(--erro);
+  border-bottom-left-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.trilha {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  background: var(--marca-suave);
+  border-radius: 10px;
+  padding: 9px 13px;
+  max-width: 78%;
+}
+.trilha-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.girando {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #b9d0f5;
+  border-top-color: var(--marca);
+  border-radius: 50%;
+  animation: mia-girar 0.7s linear infinite;
+  flex: none;
+}
+@keyframes mia-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.check {
+  color: var(--ok);
+  flex: none;
+  font-weight: 700;
+}
+
+.composicao {
+  display: flex;
+  gap: 10px;
+  padding: 14px 4px 20px;
+  border-top: 1px solid var(--borda);
+}
+textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 15px;
+  background: var(--superficie);
+  color: var(--texto);
+  line-height: 1.45;
+  max-height: 160px;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--marca);
+}
+button.enviar {
+  border: none;
+  background: var(--marca);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+button.enviar:disabled {
+  background: #a9bdd8;
+  cursor: not-allowed;
+}
+
+.aviso {
+  background: #fffaeb;
+  border: 1px solid #fedf89;
+  color: var(--alerta);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  margin: 12px 4px 0;
+}
+
+.anexo-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.btn-anexar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px dashed var(--borda);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-size: 18px;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-anexar:hover {
+  border-color: var(--marca);
+  color: var(--marca);
+}
+.btn-anexar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.arquivo-anexado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--marca-suave);
+  border: 1px solid #b9d0f5;
+  color: var(--marca);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.arquivo-anexado button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.arquivo-anexado button:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 560px) {
+  .composicao {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .anexo-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .btn-anexar {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------- blocos da resposta da MIA ---------- */
+
+.bl-titulo {
+  margin: 14px 0 6px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.bl-titulo:first-child {
+  margin-top: 0;
+}
+.bl-titulo.n2 {
+  font-size: 16px;
+}
+.bl-titulo.n3 {
+  font-size: 14.5px;
+  color: var(--texto-suave);
+}
+
+.bl-paragrafo {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+.bl-paragrafo:last-child {
+  margin-bottom: 0;
+}
+
+.bl-lista {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.bl-lista li {
+  margin-bottom: 2px;
+}
+
+.cod-inline {
+  background: var(--marca-suave);
+  color: var(--marca);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.bl-codigo {
+  background: #f7f8fa;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0 0 10px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bl-separador {
+  border: none;
+  border-top: 1px solid var(--borda);
+  margin: 14px 0;
+}
+
+.bl-destaque {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  border-left: 3px solid var(--texto-suave);
+  background: #f7f8fa;
+  border-radius: 0 8px 8px 0;
+  padding: 9px 12px;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.bl-destaque-icone {
+  font-weight: 700;
+  line-height: 1.5;
+  flex: none;
+}
+.bl-destaque.ok {
+  border-left-color: var(--ok);
+  background: #f0fdf4;
+}
+.bl-destaque.ok .bl-destaque-icone {
+  color: var(--ok);
+}
+.bl-destaque.alerta {
+  border-left-color: var(--alerta);
+  background: #fffaeb;
+}
+.bl-destaque.alerta .bl-destaque-icone {
+  color: var(--alerta);
+}
+.bl-destaque.erro {
+  border-left-color: var(--erro);
+  background: var(--erro-suave);
+}
+.bl-destaque.erro .bl-destaque-icone {
+  color: var(--erro);
+}
+
+/* ---------- tabela ---------- */
+
+.tabela-rolagem {
+  overflow-x: auto;
+  margin: 0 0 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.tabela-mia {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+}
+.tabela-mia th {
+  background: #f7f8fa;
+  text-align: left;
+  font-weight: 600;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+.tabela-mia td {
+  padding: 7px 11px;
+  border-bottom: 1px solid #eef1f4;
+  vertical-align: top;
+}
+.tabela-mia tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+.tabela-mia tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.score {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.score.alto {
+  background: #dcfce7;
+  color: #14532d;
+}
+.score.medio {
+  background: #fef3c7;
+  color: #78350f;
+}
+.score.baixo {
+  background: #fee4e2;
+  color: #7a271a;
+}
+
+/* ---------- cartoes de opcao ---------- */
+
+.cartoes {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--borda);
+}
+
+.cartoes-pergunta {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 9px;
+}
+
+.cartoes-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.cartao {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--borda);
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--texto);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.cartao:hover:not(:disabled) {
+  border-color: var(--marca);
+  box-shadow: 0 2px 8px rgba(31, 111, 235, 0.12);
+  transform: translateY(-1px);
+}
+.cartao:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+.cartao:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.cartao.escolhida {
+  opacity: 1;
+  border-color: var(--marca);
+  background: var(--marca-suave);
+}
+
+.cartao-icone {
+  font-weight: 700;
+  line-height: 1.45;
+  flex: none;
+  color: var(--texto-suave);
+}
+.cartao.ok {
+  border-left-color: var(--ok);
+}
+.cartao.ok .cartao-icone {
+  color: var(--ok);
+}
+.cartao.alerta {
+  border-left-color: var(--alerta);
+}
+.cartao.alerta .cartao-icone {
+  color: var(--alerta);
+}
+.cartao.erro {
+  border-left-color: var(--erro);
+}
+.cartao.erro .cartao-icone {
+  color: var(--erro);
+}
+
+.cartao-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cartao-titulo {
+  font-weight: 600;
+}
+.cartao-descricao {
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.cartoes-confirmar {
+  margin-top: 9px;
+  border: none;
+  background: var(--marca);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.cartoes-confirmar:disabled {
+  background: #a9bdd8;
+  cursor: not-allowed;
+}
+
+/* ---------- avatar ---------- */
+
+/* A foto de origem é um retrato de meio corpo em fundo escuro. `cover` com
+   object-position acima do centro recorta o círculo no rosto, não no colarinho.
+   O anel claro separa o fundo escuro da foto do fundo claro do chat. */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  background: #0b1b3a;
+  flex: none;
+}
+.avatar.grande {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--marca-suave);
+}
+/* Recorte de corpo, fundo transparente: ela fica AO LADO da conversa, não
+   dentro de um selo redondo. Sem border-radius, sem borda, sem fundo — o PNG
+   já vem sem fundo e qualquer moldura aqui recria a bolinha que saiu. */
+.avatar.figura {
+  width: 68px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+  /* Topo alinhado com o topo do balão: assim a cabeça dela fica sempre na
+     mesma altura do rabicho, independente do tamanho da mensagem. */
+  align-self: flex-start;
+}
+
+@media (max-width: 560px) {
+  .avatar.figura {
+    width: 48px;
+  }
+
+  /* Figura menor = cabeça mais alta. Sem isto o rabicho aponta para o queixo. */
+  .linha-mia .balao.mia::before,
+  .linha-mia .balao.mia::after {
+    top: 13px;
+  }
+}
+
+/* Avatar + balão lado a lado, como bolha de chat. */
+.linha-mia {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  align-self: flex-start;
+  max-width: 92%;
+  min-width: 0;
+}
+
+/* Rabicho de quadrinho: um losango girado, metade escondida atrás do balão,
+   apontando para a figura. Dois pseudo-elementos porque a borda do balão
+   precisa continuar por fora — um faz o contorno, o outro tapa a emenda
+   com a cor de fundo. */
+.linha-mia .balao.mia {
+  position: relative;
+  border-bottom-left-radius: 14px;
+  border-top-left-radius: 14px;
+  max-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.linha-mia .balao.mia::before,
+.linha-mia .balao.mia::after {
+  content: "";
+  position: absolute;
+  /* Ancorado no TOPO, não no rodapé: o balão cresce para baixo conforme o
+     texto, e um rabicho preso embaixo desceria até os pés dela. */
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+}
+
+.linha-mia .balao.mia::before {
+  left: -7px;
+  background: var(--superficie);
+  border-left: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+/* Tapa a linha da borda do balão que passaria por dentro do rabicho. */
+.linha-mia .balao.mia::after {
+  left: -3px;
+  background: var(--superficie);
+  border: 0;
+}
+@media (max-width: 560px) {
+  .linha-mia {
+    max-width: 100%;
+    gap: 6px;
+  }
+  .avatar.pequeno {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ---------- acompanhamento de migracao ---------- */
+
+.acompanha {
+  margin-top: 12px;
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--marca);
+  border-radius: 9px;
+  padding: 11px 13px;
+  background: #fafbfc;
+}
+.acompanha.ok {
+  border-left-color: var(--ok);
+  background: #f0fdf4;
+}
+.acompanha.erro {
+  border-left-color: var(--erro);
+  background: var(--erro-suave);
+}
+
+.acompanha-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.acompanha-icone {
+  font-weight: 700;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--marca);
+}
+.acompanha.ok .acompanha-icone {
+  color: var(--ok);
+}
+.acompanha.erro .acompanha-icone {
+  color: var(--erro);
+}
+.acompanha-titulo {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.acompanha-sub {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.acompanha-barra {
+  height: 6px;
+  background: #e4e8ed;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 9px 0 6px;
+}
+.acompanha-barra-cheia {
+  height: 100%;
+  background: var(--marca);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.acompanha-legenda {
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.acompanha-legenda.alerta {
+  color: var(--alerta);
+}
+
+.acompanha-baixar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  background: var(--ok);
+  color: #fff;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.acompanha-baixar:hover {
+  filter: brightness(1.08);
+}
+.acompanha-baixar:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+/* ── Combobox de localidade (UF + cidade) ───────────────────────────────
+   Mesmo par de selects do portal do worker. Cartão não serve para 645
+   municípios; ver components/ComboLocalidade.tsx. */
+.combo-local {
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--superficie);
+  margin-top: 10px;
+}
+
+.combo-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 520px) {
+  .combo-linha {
+    grid-template-columns: 1fr;
+  }
+}
+
+.combo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.combo-campo > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.combo-campo select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.combo-campo select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.combo-escolhido {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--marca);
+}
+
+.combo-falha {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--erro);
+}
+
+/* ── Migração concluída COM PERDAS ──────────────────────────────────────
+   Estado próprio, entre o verde e o vermelho: o motor terminou sem erro,
+   mas alguma entidade leu registros e inseriu zero. Pintar de verde já
+   escondeu 10 contas a receber (2026-08-27). */
+.acompanha.perdas {
+  border-color: var(--alerta);
+  background: color-mix(in srgb, var(--alerta) 8%, var(--superficie));
+}
+
+.acompanha.perdas .acompanha-icone {
+  color: var(--alerta);
+  font-weight: 700;
+}
+
+.acompanha-perdas {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto);
+}
+
+.acompanha-perdas li + li {
+  margin-top: 4px;
+}

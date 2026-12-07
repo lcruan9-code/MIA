@@ -1,0 +1,42 @@
+{
+  "sistema": "salepro",
+  "nome_completo": "SALEPRO",
+  "chave_no_portal": "salepro",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.salepro",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "cidades",
+    "cpagar",
+    "creceber",
+    "grupo",
+    "pessoa"
+  ],
+  "steps": [
+    "SaleproCategoriaStep",
+    "SaleproCestStep",
+    "SaleproCidadeResolver",
+    "SaleproClienteStep",
+    "SaleproCstCfopStep",
+    "SaleproFornecedorStep",
+    "SaleproNcmStep",
+    "SaleproPagarStep",
+    "SaleproProdutoStep",
+    "SaleproReceberStep",
+    "SaleproUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

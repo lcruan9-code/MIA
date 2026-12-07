@@ -1,0 +1,381 @@
+{
+  "sistema": "trido",
+  "nome_completo": "TRIDO",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../trido/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "PostgreSQL",
+    "tabelas": [
+      "PUBLIC.CLIENTES",
+      "PUBLIC.FABRICANTES",
+      "PUBLIC.FORNECEDORES",
+      "PUBLIC.PECAS"
+    ]
+  },
+  "entidades": {
+    "cest": {
+      "origem_tabela": "public.pecas",
+      "destino_tabela": "lc_sistemas.cest",
+      "campos": {
+        "distinct": {
+          "origem": "public.pecas.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "public.clientes",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "cod_clientes": {
+          "origem": "public.clientes.cod_clientes",
+          "sinonimos": [
+            "COD_CLIENTES"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "public.clientes.nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "apelido": {
+          "origem": "public.clientes.apelido",
+          "sinonimos": [
+            "APELIDO"
+          ],
+          "tipo": "texto"
+        },
+        "cpfcnpj": {
+          "origem": "public.clientes.cpfcnpj",
+          "sinonimos": [
+            "CPFCNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "rgie": {
+          "origem": "public.clientes.rgie",
+          "sinonimos": [
+            "RGIE"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "public.clientes.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "logr": {
+          "origem": "public.clientes.logr",
+          "sinonimos": [
+            "LOGR"
+          ],
+          "tipo": "texto"
+        },
+        "num": {
+          "origem": "public.clientes.num",
+          "sinonimos": [
+            "NUM"
+          ],
+          "tipo": "texto"
+        },
+        "bair": {
+          "origem": "public.clientes.bair",
+          "sinonimos": [
+            "BAIR"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "public.clientes.uf",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "public.clientes.cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fabricante": {
+      "origem_tabela": "public.fabricantes",
+      "destino_tabela": "lc_sistemas.fabricante",
+      "campos": {
+        "cod_fabricantes": {
+          "origem": "public.fabricantes.cod_fabricantes",
+          "sinonimos": [
+            "COD_FABRICANTES"
+          ],
+          "tipo": "texto"
+        },
+        "razaosocial": {
+          "origem": "public.fabricantes.razaosocial",
+          "sinonimos": [
+            "RAZAOSOCIAL"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "public.fornecedores",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "razaosocial": {
+          "origem": "public.fornecedores.razaosocial",
+          "sinonimos": [
+            "RAZAOSOCIAL"
+          ],
+          "tipo": "texto"
+        },
+        "nomefantasia": {
+          "origem": "public.fornecedores.nomefantasia",
+          "sinonimos": [
+            "NOMEFANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj": {
+          "origem": "public.fornecedores.cnpj",
+          "sinonimos": [
+            "CNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "ie": {
+          "origem": "public.fornecedores.ie",
+          "sinonimos": [
+            "IE"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "public.fornecedores.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "logr": {
+          "origem": "public.fornecedores.logr",
+          "sinonimos": [
+            "LOGR"
+          ],
+          "tipo": "texto"
+        },
+        "num": {
+          "origem": "public.fornecedores.num",
+          "sinonimos": [
+            "NUM"
+          ],
+          "tipo": "texto"
+        },
+        "bair": {
+          "origem": "public.fornecedores.bair",
+          "sinonimos": [
+            "BAIR"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "public.fornecedores.uf",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "public.fornecedores.cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "public.pecas",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "public.pecas.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "public.pecas",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "cod_pecas": {
+          "origem": "public.pecas.cod_pecas",
+          "sinonimos": [
+            "COD_PECAS"
+          ],
+          "tipo": "texto"
+        },
+        "codfabricante": {
+          "origem": "public.pecas.codfabricante",
+          "sinonimos": [
+            "CODFABRICANTE"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "public.pecas.nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "codbarrasean": {
+          "origem": "public.pecas.codbarrasean",
+          "sinonimos": [
+            "CODBARRASEAN"
+          ],
+          "tipo": "texto"
+        },
+        "localizacao": {
+          "origem": "public.pecas.localizacao",
+          "sinonimos": [
+            "LOCALIZACAO"
+          ],
+          "tipo": "texto"
+        },
+        "vlrcusto": {
+          "origem": "public.pecas.vlrcusto",
+          "sinonimos": [
+            "VLRCUSTO"
+          ],
+          "tipo": "texto"
+        },
+        "vlrvenda": {
+          "origem": "public.pecas.vlrvenda",
+          "sinonimos": [
+            "VLRVENDA"
+          ],
+          "tipo": "texto"
+        },
+        "qtd": {
+          "origem": "public.pecas.qtd",
+          "sinonimos": [
+            "QTD"
+          ],
+          "tipo": "texto"
+        },
+        "qtdmin": {
+          "origem": "public.pecas.qtdmin",
+          "sinonimos": [
+            "QTDMIN"
+          ],
+          "tipo": "texto"
+        },
+        "qtdmax": {
+          "origem": "public.pecas.qtdmax",
+          "sinonimos": [
+            "QTDMAX"
+          ],
+          "tipo": "texto"
+        },
+        "obsbalcao": {
+          "origem": "public.pecas.obsbalcao",
+          "sinonimos": [
+            "OBSBALCAO"
+          ],
+          "tipo": "texto"
+        },
+        "obs": {
+          "origem": "public.pecas.obs",
+          "sinonimos": [
+            "OBS"
+          ],
+          "tipo": "texto"
+        },
+        "vlrvendab": {
+          "origem": "public.pecas.vlrvendab",
+          "sinonimos": [
+            "VLRVENDAB"
+          ],
+          "tipo": "texto"
+        },
+        "vlrvendac": {
+          "origem": "public.pecas.vlrvendac",
+          "sinonimos": [
+            "VLRVENDAC"
+          ],
+          "tipo": "texto"
+        },
+        "vlrvendad": {
+          "origem": "public.pecas.vlrvendad",
+          "sinonimos": [
+            "VLRVENDAD"
+          ],
+          "tipo": "texto"
+        },
+        "cod_fabricantes": {
+          "origem": "public.pecas.cod_fabricantes",
+          "sinonimos": [
+            "COD_FABRICANTES"
+          ],
+          "tipo": "texto"
+        },
+        "unidade": {
+          "origem": "public.pecas.unidade",
+          "sinonimos": [
+            "UNIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "codncm": {
+          "origem": "public.pecas.codncm",
+          "sinonimos": [
+            "CODNCM"
+          ],
+          "tipo": "texto"
+        },
+        "codcest": {
+          "origem": "public.pecas.codcest",
+          "sinonimos": [
+            "CODCEST"
+          ],
+          "tipo": "texto"
+        },
+        "cod_classesimpostossaida": {
+          "origem": "public.pecas.cod_classesimpostossaida",
+          "sinonimos": [
+            "COD_CLASSESIMPOSTOSSAIDA"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "public.pecas",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "distinct": {
+          "origem": "public.pecas.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

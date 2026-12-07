@@ -1,0 +1,44 @@
+{
+  "sistema": "host",
+  "nome_completo": "HOST / HOTLINE",
+  "chave_no_portal": "hotline",
+  "origem": {
+    "sgbd": "Firebird",
+    "formato": ".FDB",
+    "observacao": "Pacote isolado e auto-contido no worker (br.com.lcsistemas.host_hotline), com StepBase e banco_novo.sql proprios."
+  },
+  "estado": "migrado_e_validado_em_producao",
+  "regras": [
+    {
+      "assunto": "regime_tributario",
+      "regra": "A tabela host.produtos tem DUAS colunas de tributacao: cst (Regime Normal) e csosn (Simples). O regime vem do seletor do portal, nunca de heuristica.",
+      "detalhe": "SIMPLES usa mapaCstB (tabela 'B', CFOP 355 para csosn 60/500, senao 289). NORMAL usa mapaCstA (tabela 'A', CFOP 355 para csosn 60/500/560/260/160, senao 289).",
+      "confianca": 1.0,
+      "fonte": "correcao_de_producao_2026-06-30"
+    },
+    {
+      "assunto": "telefones",
+      "regra": "Telefones vao SEMPRE para os campos proprios, nunca so para a observacao.",
+      "detalhe": "cliente: telefone<-FONE, tel_comercial<-CELULAR, fax<-CELULAR2. fornecedor: fone<-FONE, fax<-FAX (CELULAR fica na obs, por falta de campo proprio). Sempre via limparTelefone(x,14).",
+      "confianca": 1.0,
+      "fonte": "correcao_de_producao_2026-06-30"
+    },
+    {
+      "assunto": "truncamento",
+      "regra": "Campos de texto sao ajustados ao tamanho do schema de destino com fit(), em vez de alargar a coluna.",
+      "detalhe": "cliente.razao_social 80, cliente.bairro 45. O .txt do cliente sugeria varchar(100), mas optou-se por fit().",
+      "confianca": 1.0,
+      "fonte": "decisao_de_projeto_2026-06-30"
+    },
+    {
+      "assunto": "ponte_de_configuracao",
+      "regra": "O adaptador MigracaoHostHotline faz ponte entre dois MigracaoContext diferentes e PRECISA copiar todos os campos de config.",
+      "detalhe": "Bug historico: o construtor esquecia regimeTributario, e a tributacao saia errada sem erro visivel.",
+      "confianca": 1.0,
+      "fonte": "incidente_documentado_producao"
+    }
+  ],
+  "armadilhas": [
+    "As classes Clipp*Step dentro do pacote host_hotline sao codigo morto - nao entram no buildSteps()."
+  ]
+}

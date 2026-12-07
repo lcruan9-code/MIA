@@ -1,0 +1,37 @@
+{
+  "sistema": "supermarket",
+  "nome_completo": "SUPERMARKET",
+  "chave_no_portal": "supermarket",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.supermarket",
+  "origem": {
+    "sgbd": "mysqldump",
+    "schema": "",
+    "banco_no_container": "supermarketdb",
+    "observacao": "Dump MySQL (.sql) importado em container Docker.",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "por",
+    "supermarketdb"
+  ],
+  "steps": [
+    "SupermarketCategoriaStep",
+    "SupermarketCidadeResolver",
+    "SupermarketClienteStep",
+    "SupermarketCstCfopStep",
+    "SupermarketFornecedorStep",
+    "SupermarketProdutoStep",
+    "SupermarketUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

@@ -1,0 +1,494 @@
+{
+  "sistema": "vrsystem",
+  "nome_completo": "VRSYSTEM",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../vrsystem/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "SQL Server",
+    "tabelas": [
+      "DBO.CEST",
+      "DBO.CLASSES",
+      "DBO.CLI_FOR",
+      "DBO.FINANCEIRO_CONTA",
+      "DBO.MARCA",
+      "DBO.PRODUTO",
+      "DBO.SUBCLASSES"
+    ]
+  },
+  "entidades": {
+    "categoria": {
+      "origem_tabela": "dbo.Classes",
+      "destino_tabela": "lc_sistemas.categoria",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.Classes.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cest": {
+      "origem_tabela": "dbo.Cest",
+      "destino_tabela": "lc_sistemas.cest",
+      "campos": {
+        "codigo": {
+          "origem": "dbo.Cest.Codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "ncm)": {
+          "origem": "dbo.Cest.NCM)",
+          "sinonimos": [
+            "NCM)"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "dbo.Cli_For",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "codigo": {
+          "origem": "dbo.Cli_For.Codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "dbo.Cli_For.Nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "fantasia": {
+          "origem": "dbo.Cli_For.Fantasia",
+          "sinonimos": [
+            "FANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "fisicajuridica": {
+          "origem": "dbo.Cli_For.FisicaJuridica",
+          "sinonimos": [
+            "FISICAJURIDICA"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj": {
+          "origem": "dbo.Cli_For.CNPJ",
+          "sinonimos": [
+            "CNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "inscricao": {
+          "origem": "dbo.Cli_For.Inscricao",
+          "sinonimos": [
+            "INSCRICAO"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "dbo.Cli_For.Endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "dbo.Cli_For.Numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "dbo.Cli_For.Bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "dbo.Cli_For.CEP",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "dbo.Cli_For.Cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "dbo.Cli_For.UF",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "fone1": {
+          "origem": "dbo.Cli_For.Fone1",
+          "sinonimos": [
+            "FONE1"
+          ],
+          "tipo": "texto"
+        },
+        "fone2": {
+          "origem": "dbo.Cli_For.Fone2",
+          "sinonimos": [
+            "FONE2"
+          ],
+          "tipo": "texto"
+        },
+        "fax": {
+          "origem": "dbo.Cli_For.Fax",
+          "sinonimos": [
+            "FAX"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fabricante": {
+      "origem_tabela": "dbo.Marca",
+      "destino_tabela": "lc_sistemas.fabricante",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.Marca.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "dbo.Cli_For",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "codigo": {
+          "origem": "dbo.Cli_For.Codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "dbo.Cli_For.Nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "fantasia": {
+          "origem": "dbo.Cli_For.Fantasia",
+          "sinonimos": [
+            "FANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "fisicajuridica": {
+          "origem": "dbo.Cli_For.FisicaJuridica",
+          "sinonimos": [
+            "FISICAJURIDICA"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj": {
+          "origem": "dbo.Cli_For.CNPJ",
+          "sinonimos": [
+            "CNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "inscricao": {
+          "origem": "dbo.Cli_For.Inscricao",
+          "sinonimos": [
+            "INSCRICAO"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "dbo.Cli_For.Endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "dbo.Cli_For.Numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "dbo.Cli_For.Bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "dbo.Cli_For.CEP",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "dbo.Cli_For.Cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "dbo.Cli_For.UF",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "fone1": {
+          "origem": "dbo.Cli_For.Fone1",
+          "sinonimos": [
+            "FONE1"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "dbo.Produto",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.Produto.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "dbo.Produto",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "codigo": {
+          "origem": "dbo.Produto.Codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "codigo_ean": {
+          "origem": "dbo.Produto.Codigo_EAN",
+          "sinonimos": [
+            "CODIGO_EAN"
+          ],
+          "tipo": "texto"
+        },
+        "codigo_fabricante1": {
+          "origem": "dbo.Produto.Codigo_Fabricante1",
+          "sinonimos": [
+            "CODIGO_FABRICANTE1"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "dbo.Produto.Nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "ncm)": {
+          "origem": "dbo.Produto.NCM)",
+          "sinonimos": [
+            "NCM)"
+          ],
+          "tipo": "texto"
+        },
+        "fracionado": {
+          "origem": "dbo.Produto.Fracionado",
+          "sinonimos": [
+            "FRACIONADO"
+          ],
+          "tipo": "texto"
+        },
+        "inativo": {
+          "origem": "dbo.Produto.Inativo",
+          "sinonimos": [
+            "INATIVO"
+          ],
+          "tipo": "texto"
+        },
+        "data_cadastro": {
+          "origem": "dbo.Produto.Data_Cadastro",
+          "sinonimos": [
+            "DATA_CADASTRO"
+          ],
+          "tipo": "texto"
+        },
+        "comissao_perc": {
+          "origem": "dbo.Produto.Comissao_Perc",
+          "sinonimos": [
+            "COMISSAO_PERC"
+          ],
+          "tipo": "texto"
+        },
+        "comissao_valor": {
+          "origem": "dbo.Produto.Comissao_Valor",
+          "sinonimos": [
+            "COMISSAO_VALOR"
+          ],
+          "tipo": "texto"
+        },
+        "exportar_balanca": {
+          "origem": "dbo.Produto.Exportar_Balanca",
+          "sinonimos": [
+            "EXPORTAR_BALANCA"
+          ],
+          "tipo": "texto"
+        },
+        "custo1": {
+          "origem": "dbo.Produto.Custo1",
+          "sinonimos": [
+            "CUSTO1"
+          ],
+          "tipo": "texto"
+        },
+        "preco1": {
+          "origem": "dbo.Produto.Preco1",
+          "sinonimos": [
+            "PRECO1"
+          ],
+          "tipo": "texto"
+        },
+        "preco2": {
+          "origem": "dbo.Produto.Preco2",
+          "sinonimos": [
+            "PRECO2"
+          ],
+          "tipo": "texto"
+        },
+        "preco3": {
+          "origem": "dbo.Produto.Preco3",
+          "sinonimos": [
+            "PRECO3"
+          ],
+          "tipo": "texto"
+        },
+        "marca": {
+          "origem": "dbo.Produto.Marca",
+          "sinonimos": [
+            "MARCA"
+          ],
+          "tipo": "texto"
+        },
+        "cest": {
+          "origem": "dbo.Produto.CEST",
+          "sinonimos": [
+            "CEST"
+          ],
+          "tipo": "texto"
+        },
+        "classe": {
+          "origem": "dbo.Produto.Classe",
+          "sinonimos": [
+            "CLASSE"
+          ],
+          "tipo": "texto"
+        },
+        "subclasse": {
+          "origem": "dbo.Produto.Subclasse",
+          "sinonimos": [
+            "SUBCLASSE"
+          ],
+          "tipo": "texto"
+        },
+        "classeimposto__ide": {
+          "origem": "dbo.Produto.ClasseImposto__Ide",
+          "sinonimos": [
+            "CLASSEIMPOSTO__IDE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "receber": {
+      "origem_tabela": "dbo.Financeiro_Conta",
+      "destino_tabela": "lc_sistemas.receber",
+      "campos": {
+        "cliente__codigo": {
+          "origem": "dbo.Financeiro_Conta.Cliente__Codigo",
+          "sinonimos": [
+            "CLIENTE__CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "descricao": {
+          "origem": "dbo.Financeiro_Conta.Descricao",
+          "sinonimos": [
+            "DESCRICAO"
+          ],
+          "tipo": "texto"
+        },
+        "emissao": {
+          "origem": "dbo.Financeiro_Conta.Emissao",
+          "sinonimos": [
+            "EMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "vencimento": {
+          "origem": "dbo.Financeiro_Conta.Vencimento",
+          "sinonimos": [
+            "VENCIMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "valor": {
+          "origem": "dbo.Financeiro_Conta.Valor",
+          "sinonimos": [
+            "VALOR"
+          ],
+          "tipo": "texto"
+        },
+        "parcela_descricao": {
+          "origem": "dbo.Financeiro_Conta.Parcela_Descricao",
+          "sinonimos": [
+            "PARCELA_DESCRICAO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "subcategoria": {
+      "origem_tabela": "dbo.Subclasses",
+      "destino_tabela": "lc_sistemas.subcategoria",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.Subclasses.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

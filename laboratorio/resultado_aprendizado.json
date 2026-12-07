@@ -1,0 +1,310 @@
+{
+  "database_structure": {
+    "tb_itm": {
+      "colunas": [
+        "cd",
+        "x_desc",
+        "ref_cod",
+        "vl1",
+        "vl2",
+        "qtd",
+        "un",
+        "nbm",
+        "gru",
+        "filler"
+      ],
+      "registros": 22
+    },
+    "cad_geral": {
+      "colunas": [
+        "cd_cli",
+        "rz_social",
+        "nm_fant",
+        "cgc",
+        "fone1",
+        "e_mail",
+        "municipio",
+        "sigla_uf",
+        "ender",
+        "nro",
+        "brr",
+        "cod_postal",
+        "aux1"
+      ],
+      "registros": 23
+    },
+    "sk_alm": {
+      "colunas": [
+        "cd",
+        "saldo",
+        "dep",
+        "reserva"
+      ],
+      "registros": 22
+    },
+    "reg_fin": {
+      "colunas": [
+        "nf",
+        "cod_cli",
+        "vl",
+        "dta1",
+        "dta2",
+        "parc",
+        "flag_x"
+      ],
+      "registros": 22
+    }
+  },
+  "table_classification": {
+    "tb_itm": {
+      "tipo": "produto",
+      "confianca": 0.9,
+      "motivo": "nome da tabela contem 'itm'"
+    },
+    "cad_geral": {
+      "tipo": "cliente",
+      "confianca": 0.9,
+      "motivo": "nome da tabela contem 'cad_geral'"
+    },
+    "sk_alm": {
+      "tipo": "estoque",
+      "confianca": 0.9,
+      "motivo": "nome da tabela contem 'alm'"
+    },
+    "reg_fin": {
+      "tipo": "receber",
+      "confianca": 0.9,
+      "motivo": "nome da tabela contem 'fin'"
+    }
+  },
+  "field_mapping": {
+    "tb_itm": {
+      "cd": "codigo",
+      "x_desc": "nome",
+      "ref_cod": "referencia",
+      "vl1": "preco_venda",
+      "vl2": "preco_custo",
+      "qtd": "estoque",
+      "un": "unidade",
+      "nbm": "ncm",
+      "gru": "categoria"
+    },
+    "cad_geral": {
+      "rz_social": "nome",
+      "nm_fant": "apelido",
+      "cgc": "cpf_cnpj",
+      "fone1": "telefone",
+      "e_mail": "email",
+      "municipio": "cidade",
+      "sigla_uf": "estado",
+      "ender": "logradouro",
+      "nro": "numero",
+      "brr": "bairro",
+      "cod_postal": "cep"
+    },
+    "reg_fin": {
+      "nf": "documento",
+      "cod_cli": "cliente_codigo",
+      "vl": "valor",
+      "dta1": "emissao",
+      "dta2": "vencimento",
+      "parc": "parcela"
+    }
+  },
+  "confidence_scores": {
+    "tb_itm": {
+      "cd": 0.9,
+      "x_desc": 0.85,
+      "ref_cod": 0.9,
+      "vl1": 1.0,
+      "vl2": 1.0,
+      "qtd": 0.9,
+      "un": 0.9,
+      "nbm": 0.9,
+      "gru": 0.9,
+      "filler": 0.0
+    },
+    "cad_geral": {
+      "cd_cli": 0.0,
+      "rz_social": 0.9,
+      "nm_fant": 0.9,
+      "cgc": 0.9,
+      "fone1": 0.9,
+      "e_mail": 0.9,
+      "municipio": 0.9,
+      "sigla_uf": 0.9,
+      "ender": 0.9,
+      "nro": 0.9,
+      "brr": 0.9,
+      "cod_postal": 0.9,
+      "aux1": 0.0
+    },
+    "reg_fin": {
+      "nf": 0.9,
+      "cod_cli": 0.9,
+      "vl": 1.0,
+      "dta1": 1.0,
+      "dta2": 1.0,
+      "parc": 0.9,
+      "flag_x": 0.0
+    }
+  },
+  "simulated_interactions": [
+    {
+      "tabela": "tb_itm",
+      "campo": "vl1",
+      "confianca_antes": 0.45,
+      "faixa": "BAIXA",
+      "amostra": [
+        "253.2",
+        "84.83",
+        "81.08"
+      ],
+      "pergunta": "Em 'tb_itm', a coluna 'vl1' e' qual campo do LC?"
+    },
+    {
+      "tabela": "tb_itm",
+      "campo": "vl2",
+      "confianca_antes": 0.45,
+      "faixa": "BAIXA",
+      "amostra": [
+        "175.24",
+        "47.87",
+        "61.97"
+      ],
+      "pergunta": "Em 'tb_itm', a coluna 'vl2' e' qual campo do LC?"
+    },
+    {
+      "tabela": "cad_geral",
+      "campo": "cd_cli",
+      "confianca_antes": 0.0,
+      "faixa": "BAIXA",
+      "amostra": [
+        "0001",
+        "0002",
+        "0003"
+      ],
+      "pergunta": "Em 'cad_geral', a coluna 'cd_cli' e' qual campo do LC?"
+    },
+    {
+      "tabela": "reg_fin",
+      "campo": "vl",
+      "confianca_antes": 0.45,
+      "faixa": "BAIXA",
+      "amostra": [
+        "1115.78",
+        "388.55",
+        "231.07"
+      ],
+      "pergunta": "Em 'reg_fin', a coluna 'vl' e' qual campo do LC?"
+    },
+    {
+      "tabela": "reg_fin",
+      "campo": "dta1",
+      "confianca_antes": 0.45,
+      "faixa": "BAIXA",
+      "amostra": [
+        "2026-03-20",
+        "2026-02-15",
+        "2026-03-08"
+      ],
+      "pergunta": "Em 'reg_fin', a coluna 'dta1' e' qual campo do LC?"
+    },
+    {
+      "tabela": "reg_fin",
+      "campo": "dta2",
+      "confianca_antes": 0.45,
+      "faixa": "BAIXA",
+      "amostra": [
+        "2026-12-12",
+        "2026-10-02",
+        "2026-12-23"
+      ],
+      "pergunta": "Em 'reg_fin', a coluna 'dta2' e' qual campo do LC?"
+    }
+  ],
+  "applied_answers": [
+    {
+      "campo": "vl1",
+      "resposta": "preco_venda",
+      "justificativa": "'vl1' tem media 258.09 contra 171.60 de 'vl2' — o maior e' o preco de venda"
+    },
+    {
+      "campo": "vl2",
+      "resposta": "preco_custo",
+      "justificativa": "'vl2' tem media 171.60 contra 258.09 de 'vl1' — o menor e' o custo"
+    },
+    {
+      "campo": "cd_cli",
+      "resposta": "descartar",
+      "justificativa": "'cd_cli' nao tem formato reconhecivel — descartada"
+    },
+    {
+      "campo": "vl",
+      "resposta": "valor",
+      "justificativa": "'vl' e' monetario e a tabela e' financeira"
+    },
+    {
+      "campo": "dta1",
+      "resposta": "emissao",
+      "justificativa": "'dta1' tem datas anteriores a 'dta2' — e' a emissao"
+    },
+    {
+      "campo": "dta2",
+      "resposta": "vencimento",
+      "justificativa": "'dta2' tem datas posteriores a 'dta1' — e' o vencimento"
+    }
+  ],
+  "knowledge_updates": [
+    {
+      "entidade": "produto",
+      "campo_destino": "preco_venda",
+      "sinonimo_novo": "vl1",
+      "aprendido_com": "'vl1' tem media 258.09 contra 171.60 de 'vl2' — o maior e' o preco de venda"
+    },
+    {
+      "entidade": "produto",
+      "campo_destino": "preco_custo",
+      "sinonimo_novo": "vl2",
+      "aprendido_com": "'vl2' tem media 171.60 contra 258.09 de 'vl1' — o menor e' o custo"
+    },
+    {
+      "entidade": "receber",
+      "campo_destino": "valor",
+      "sinonimo_novo": "vl",
+      "aprendido_com": "'vl' e' monetario e a tabela e' financeira"
+    },
+    {
+      "entidade": "receber",
+      "campo_destino": "emissao",
+      "sinonimo_novo": "dta1",
+      "aprendido_com": "'dta1' tem datas anteriores a 'dta2' — e' a emissao"
+    },
+    {
+      "entidade": "receber",
+      "campo_destino": "vencimento",
+      "sinonimo_novo": "dta2",
+      "aprendido_com": "'dta2' tem datas posteriores a 'dta1' — e' o vencimento"
+    }
+  ],
+  "sql_generated": "-- MySQL dump 10.13  Distrib 5.5.38, for Win64 (x86)\n-- Gerado pelo laboratorio de aprendizado da MIA\n/*!40101 SET NAMES utf8 */;\n/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;\n\nDROP TABLE IF EXISTS `produto`;\nCREATE TABLE `produto` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `categoria` varchar(255) DEFAULT NULL,\n  `codigo` varchar(255) DEFAULT NULL,\n  `estoque` varchar(255) DEFAULT NULL,\n  `ncm` varchar(255) DEFAULT NULL,\n  `nome` varchar(255) DEFAULT NULL,\n  `preco_custo` varchar(255) DEFAULT NULL,\n  `preco_venda` varchar(255) DEFAULT NULL,\n  `referencia` varchar(255) DEFAULT NULL,\n  `unidade` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8;\n\nINSERT INTO `produto` (`id`,`categoria`,`codigo`,`estoque`,`ncm`,`nome`,`preco_custo`,`preco_venda`,`referencia`,`unidade`) VALUES\n(1,'HIDRAULICA','00001','246','08606842','PARAFUSO SEXTAVADO 3MM','175.24','253.2','REF3476','KG'),\n(2,'FIXACAO','00002','46','36886046','PORCA GALVANIZADA 3MM','47.87','84.83','REF4616','KG'),\n(3,'HIDRAULICA','00003','187','99251976','ARRUELA LISA 5MM','61.97','81.08','REF1157','KG'),\n(4,'HIDRAULICA','00004','437','76762305','CABO FLEX 2.5MM AZUL','202.72','359.76','REF9205','PC'),\n(5,'PINTURA','00005','577','73717887','DISJUNTOR 20A BIPOLAR','239.47','334.48','REF8552','PC'),\n(6,'HIDRAULICA','00006','449','74880004','LAMPADA LED 9W','183.53','256.9','REF5249','M'),\n(7,'FIXACAO','00007','153','48637969','TOMADA 2P+T 10A','237.5','368.49','REF4425','L'),\n(8,'ELETRICA','00008','797','10773917','INTERRUPTOR SIMPLES','218.42','393.17','REF9984','CX'),\n(9,'FIXACAO','00009','325','43276393','FITA ISOLANTE 20M','265.61','342.25','REF9676','CX'),\n(10,'ELETRICA','00010','725','31959989','CONECTOR RJ45 CAT6','83.7','106.7','REF2853','L'),\n(11,'HIDRAULICA','00011','46','99967108','CANO PVC 25MM','320.78','419.61','REF8655','CX'),\n(12,'PINTURA','00012','80','20088953','JOELHO PVC 25MM','308.42','387.02','REF4240','CX'),\n(13,'HIDRAULICA','00013','167','44226353','TINTA ACRILICA BRANCA 18L','188.0','302.36','REF1696','M'),\n(14,'ELETRICA','00014','94','49771196','ROLO DE LA 23CM','227.89','330.76','REF8838','M'),\n(15,'HIDRAULICA','00015','591','05492821','PINCEL 2 POLEGADAS','328.9','459.52','REF1464','L'),\n(16,'ELETRICA','00016','161','84816065','MASSA CORRIDA 25KG','94.9','141.91','REF8973','M'),\n(17,'FIXACAO','00017','140','11894330','CIMENTO CP2 50KG','190.41','274.01','REF4655','M'),\n(18,'PINTURA','00018','818','72349804','AREIA MEDIA M3','168.83','276.56','REF2726','L'),\n(19,'HIDRAULICA','00019','694','40728562','BRITA 1 M3','292.38','408.22','REF5284','UN'),\n(20,'HIDRAULICA','00020','1','54349200','VERGALHAO 8MM 12M','74.87','97.33','REF1662','L'),\n(21,'PINTURA','00021','550','10818867','TELA SOLDADA Q138','61.24','85.81','REF6595','L'),\n(22,'PINTURA','00022','824','13763040','PREGO 17X27 1KG','68.8','91.44','REF5043','L');\n\nDROP TABLE IF EXISTS `cliente`;\nCREATE TABLE `cliente` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `apelido` varchar(255) DEFAULT NULL,\n  `bairro` varchar(255) DEFAULT NULL,\n  `cep` varchar(255) DEFAULT NULL,\n  `cidade` varchar(255) DEFAULT NULL,\n  `cpf_cnpj` varchar(255) DEFAULT NULL,\n  `email` varchar(255) DEFAULT NULL,\n  `estado` varchar(255) DEFAULT NULL,\n  `logradouro` varchar(255) DEFAULT NULL,\n  `nome` varchar(255) DEFAULT NULL,\n  `numero` varchar(255) DEFAULT NULL,\n  `telefone` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8;\n\nINSERT INTO `cliente` (`id`,`apelido`,`bairro`,`cep`,`cidade`,`cpf_cnpj`,`email`,`estado`,`logradouro`,`nome`,`numero`,`telefone`) VALUES\n(1,'AGT','CENTRO','67643-606','BARCARENA','39.296.058/0001-26','contato1@exemplo.com.br','PA','RUA 28 DE MAIO','AGT LOG LOGISTICA LTDA','1884','(91) 93477-2353'),\n(2,'COMERCIAL','CENTRO','05948-085','ANANINDEUA','56.127.784/0001-17','contato2@exemplo.com.br','PA','RUA 32 DE MAIO','COMERCIAL SANTOS ME','1241','(91) 94195-4906'),\n(3,'DISTRIBUIDORA','UMARIZAL','56098-265','AURORA DO PARA','96.749.378/0001-82','contato3@exemplo.com.br','PA','RUA 25 DE MAIO','DISTRIBUIDORA NORTE SA','1572','(91) 95319-3011'),\n(4,'MERCADO','PEDREIRA','31257-775','BARCARENA','84.440.166/0001-79',NULL,'PA','RUA 25 DE MAIO','MERCADO CENTRAL EIRELI','685','(91) 95502-3158'),\n(5,'AUTO','PEDREIRA','24890-999','ANANINDEUA','50.656.118/0001-74','contato5@exemplo.com.br','PA','RUA 11 DE MAIO','AUTO PECAS UNIAO LTDA','1450','(91) 90658-9300'),\n(6,'PADARIA','CENTRO','68060-909','AURORA DO PARA','03.521.097/0001-34','contato6@exemplo.com.br','PA','RUA 3 DE MAIO','PADARIA BOM PAO ME','801','(91) 91437-8334'),\n(7,'FARMACIA','UMARIZAL','66562-454','ANANINDEUA','70.230.920/0001-86','contato7@exemplo.com.br','PA','RUA 22 DE MAIO','FARMACIA VIDA LTDA','860','(91) 96020-0552'),\n(8,'CONSTRUTORA','UMARIZAL','72013-624','AURORA DO PARA','22.339.806/0001-53',NULL,'PA','RUA 13 DE MAIO','CONSTRUTORA ALFA SA','259','(91) 90517-1257'),\n(9,'TRANSPORTES','CENTRO','88385-495','BARCARENA','51.195.841/0001-21','contato9@exemplo.com.br','PA','RUA 31 DE MAIO','TRANSPORTES BETA LTDA','566','(91) 92724-1248'),\n(10,'SUPERMERCADO','MARCO','38056-605','AURORA DO PARA','01.981.121/0001-76','contato10@exemplo.com.br','PA','RUA 12 DE MAIO','SUPERMERCADO GAMA ME','1838','(91) 96816-8848'),\n(11,'OFICINA','UMARIZAL','99750-740','AURORA DO PARA','34.185.061/0001-65','contato11@exemplo.com.br','PA','RUA 6 DE MAIO','OFICINA DELTA LTDA','51','(91) 94702-4940'),\n(12,'PAPELARIA','PEDREIRA','61719-030','BARCARENA','27.922.459/0001-39',NULL,'PA','RUA 17 DE MAIO','PAPELARIA EPSILON ME','997','(91) 99104-5634'),\n(13,'HOTEL','PEDREIRA','41758-926','BARCARENA','01.628.248/0001-99','contato13@exemplo.com.br','PA','RUA 19 DE MAIO','HOTEL ZETA SA','900','(91) 99085-1400'),\n(14,'RESTAURANTE','UMARIZAL','86950-237','MAE DO RIO','56.336.368/0001-32','contato14@exemplo.com.br','PA','RUA 22 DE MAIO','RESTAURANTE ETA LTDA','145','(91) 95622-8108'),\n(15,'CLINICA','CENTRO','07703-501','ANANINDEUA','04.269.320/0001-03','contato15@exemplo.com.br','PA','RUA 1 DE MAIO','CLINICA THETA ME','1034','(91) 97704-3240'),\n(16,'ESCOLA','UMARIZAL','23082-053','MAE DO RIO','84.954.455/0001-29',NULL,'PA','RUA 6 DE MAIO','ESCOLA IOTA LTDA','1883','(91) 98818-5409'),\n(17,'POSTO','CENTRO','64505-060','BELEM','68.653.973/0001-24','contato17@exemplo.com.br','PA','RUA 14 DE MAIO','POSTO KAPPA SA','866','(91) 93328-0679'),\n(18,'GRAFICA','PEDREIRA','65423-361','ANANINDEUA','69.464.761/0001-56','contato18@exemplo.com.br','PA','RUA 31 DE MAIO','GRAFICA LAMBDA ME','936','(91) 90695-1076'),\n(19,'MADEIREIRA','PEDREIRA','72996-521','ANANINDEUA','07.631.512/0001-41','contato19@exemplo.com.br','PA','RUA 11 DE MAIO','MADEIREIRA MU LTDA','730','(91) 93713-2728'),\n(20,'SORVETERIA','UMARIZAL','02416-732','AURORA DO PARA','36.797.988/0001-73',NULL,'PA','RUA 23 DE MAIO','SORVETERIA NU ME','1599','(91) 99267-3799'),\n(21,'ACADEMIA','MARCO','18661-242','ANANINDEUA','66.311.161/0001-84','contato21@exemplo.com.br','PA','RUA 39 DE MAIO','ACADEMIA XI LTDA','1749','(91) 90760-0948'),\n(22,'PET','MARCO','33774-517','AURORA DO PARA','03.148.820/0001-51','contato22@exemplo.com.br','PA','RUA 20 DE MAIO','PET SHOP OMICRON ME','586','(91) 97449-4419');\n\nDROP TABLE IF EXISTS `receber`;\nCREATE TABLE `receber` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `cliente_codigo` varchar(255) DEFAULT NULL,\n  `documento` varchar(255) DEFAULT NULL,\n  `emissao` varchar(255) DEFAULT NULL,\n  `parcela` varchar(255) DEFAULT NULL,\n  `valor` varchar(255) DEFAULT NULL,\n  `vencimento` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8;\n\nINSERT INTO `receber` (`id`,`cliente_codigo`,`documento`,`emissao`,`parcela`,`valor`,`vencimento`) VALUES\n(1,'0019','53132','2026-03-20','2/3','1115.78','2026-12-12'),\n(2,'0012','24682','2026-02-15','2/3','388.55','2026-10-02'),\n(3,'0022','61170','2026-03-08','1/3','231.07','2026-12-23'),\n(4,'0018','92739','2026-04-16','1/3','6379.04','2026-08-11'),\n(5,'0019','13907','2026-06-24','2/3','1165.48','2026-10-12'),\n(6,'0003','63176','2026-01-16','1/3','1881.32','2026-08-09'),\n(7,'0008','82263','2026-02-07','3/3','5928.7','2026-12-11'),\n(8,'0014','95660','2026-06-11','1/3','6201.04','2026-07-20'),\n(9,'0019','1560','2026-01-13','3/3','2137.34','2026-11-16'),\n(10,'0006','9305','2026-04-21','1/3','5302.72','2026-11-17'),\n(11,'0006','67257','2026-02-26','3/3','6638.43','2026-08-16'),\n(12,'0016','43967','2026-02-02','2/3','2051.12','2026-11-06'),\n(13,'0016','81386','2026-06-11','3/3','2225.36','2026-11-01'),\n(14,'0003','38288','2026-04-10','3/3','4736.24','2026-07-24'),\n(15,'0005','48207','2026-05-20','3/3','6931.48','2026-07-12'),\n(16,'0002','71275','2026-03-06','1/3','6952.85','2026-08-27'),\n(17,'0022','58465','2026-01-03','1/3','3484.24','2026-11-11'),\n(18,'0015','62042','2026-05-05','2/3','2086.78','2026-07-24'),\n(19,'0018','10704','2026-02-19','3/3','5596.22','2026-08-27'),\n(20,'0005','51494','2026-06-27','1/3','5786.44','2026-11-12'),\n(21,'0016','9754','2026-06-14','2/3','4063.05','2026-08-06'),\n(22,'0001','64349','2026-03-15','1/3','8292.79','2026-08-07');\n\n/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;",
+  "validation": {
+    "mapping_accuracy": 0.963,
+    "data_integrity_score": 1.0,
+    "issues_found": []
+  },
+  "_contagens": {
+    "produto": 22,
+    "cliente": 22,
+    "receber": 22
+  },
+  "_ciclos": [
+    {
+      "ciclo": 1,
+      "mapping_accuracy": 0.963,
+      "data_integrity_score": 1.0,
+      "issues": 0,
+      "sinonimos_novos": 5
+    }
+  ]
+}

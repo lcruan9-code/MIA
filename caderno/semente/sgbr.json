@@ -1,0 +1,44 @@
+{
+  "sistema": "sgbr",
+  "nome_completo": "SGBR",
+  "chave_no_portal": "sgbr",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.sgbr",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "tcliente",
+    "testoque",
+    "tfornecedor",
+    "tpagar",
+    "treceber"
+  ],
+  "steps": [
+    "SgbrCategoriaStep",
+    "SgbrCestStep",
+    "SgbrClienteStep",
+    "SgbrCstCfopStep",
+    "SgbrFabricanteStep",
+    "SgbrFornecedorStep",
+    "SgbrNcmStep",
+    "SgbrPagarStep",
+    "SgbrProdutoStep",
+    "SgbrReceberStep",
+    "SgbrSubcategoriaStep",
+    "SgbrUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

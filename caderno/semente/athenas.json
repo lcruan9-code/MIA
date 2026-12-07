@@ -1,0 +1,44 @@
+{
+  "sistema": "athenas",
+  "nome_completo": "ATHENAS",
+  "chave_no_portal": "athenas",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.athenas",
+  "origem": {
+    "sgbd": "Firebird (da nota curada, nao do codigo)",
+    "observacao": "Firebird 2.5. Tabelas com nome cXXXXXX (DESTAK/INFORTEC) — o numero muda por instalacao, nunca fixar."
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "c000007",
+    "c000009",
+    "c000017",
+    "c000018",
+    "c000025",
+    "c000046",
+    "c000049",
+    "c000100"
+  ],
+  "steps": [
+    "AthenasCategoriaStep",
+    "AthenasClienteStep",
+    "AthenasFornecedorStep",
+    "AthenasNcmStep",
+    "AthenasPagarStep",
+    "AthenasProdutoStep",
+    "AthenasReceberStep",
+    "AthenasStepBase",
+    "AthenasSubcategoriaStep",
+    "AthenasUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

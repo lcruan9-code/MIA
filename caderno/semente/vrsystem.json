@@ -1,0 +1,40 @@
+{
+  "sistema": "vrsystem",
+  "nome_completo": "VRSYSTEM",
+  "chave_no_portal": "vrsystem",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.vrsystem",
+  "origem": {
+    "sgbd": "sqlserver",
+    "schema": "dbo",
+    "banco_no_container": "vr_system",
+    "observacao": "SQL Server restaurado em container Docker (.bak/.mdf).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "categoria",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "dbo"
+  ],
+  "steps": [
+    "VrSystemCategoriaStep",
+    "VrSystemCestStep",
+    "VrSystemCidadeResolver",
+    "VrSystemClienteStep",
+    "VrSystemFabricanteStep",
+    "VrSystemFornecedorStep",
+    "VrSystemNcmStep",
+    "VrSystemProdutoStep",
+    "VrSystemReceberStep",
+    "VrSystemSubcategoriaStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

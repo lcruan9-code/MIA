@@ -1,0 +1,53 @@
+{
+  "sistema": "gestores",
+  "nome_completo": "GESTORES",
+  "chave_no_portal": "gestores",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.gestores",
+  "origem": {
+    "sgbd": "postgres",
+    "schema": "public",
+    "banco_no_container": "postgres",
+    "observacao": "PostgreSQL restaurado em container Docker (pg_restore).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "cad_unidade",
+    "crb_documento",
+    "est_estoque_saldo_mensal",
+    "est_grupo",
+    "est_marca",
+    "est_produto",
+    "est_produto_preco",
+    "est_subgrupo",
+    "pes_documento",
+    "pes_endereco",
+    "pes_pessoa",
+    "pes_telefone"
+  ],
+  "steps": [
+    "GestoresCategoriaStep",
+    "GestoresCestStep",
+    "GestoresCidadeResolver",
+    "GestoresClienteStep",
+    "GestoresFabricanteStep",
+    "GestoresFornecedorStep",
+    "GestoresNcmStep",
+    "GestoresProdutoStep",
+    "GestoresReceberStep",
+    "GestoresSubcategoriaStep",
+    "GestoresUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

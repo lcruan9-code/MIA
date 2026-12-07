@@ -1,0 +1,605 @@
+{
+  "sistema": "rm",
+  "nome_completo": "RM",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../rm/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "SQL Server",
+    "tabelas": [
+      "DBO.TAB_CLIENTE",
+      "DBO.TAB_ESTOQUE",
+      "DBO.TAB_FORNECEDOR",
+      "DBO.TAB_PAGAR",
+      "DBO.TAB_RECEBER",
+      "LC_SISTEMAS.CST"
+    ]
+  },
+  "entidades": {
+    "cest": {
+      "origem_tabela": "dbo.tab_estoque",
+      "destino_tabela": "lc_sistemas.cest",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.tab_estoque.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "dbo.tab_cliente",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "controlecliente)": {
+          "origem": "dbo.tab_cliente.controlecliente)",
+          "sinonimos": [
+            "CONTROLECLIENTE)"
+          ],
+          "tipo": "texto"
+        },
+        "nomecliente": {
+          "origem": "dbo.tab_cliente.nomecliente",
+          "sinonimos": [
+            "NOMECLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "cgccliente)": {
+          "origem": "dbo.tab_cliente.cgccliente)",
+          "sinonimos": [
+            "CGCCLIENTE)"
+          ],
+          "tipo": "texto"
+        },
+        "cpfcliente)": {
+          "origem": "dbo.tab_cliente.cpfcliente)",
+          "sinonimos": [
+            "CPFCLIENTE)"
+          ],
+          "tipo": "texto"
+        },
+        "enderecocliente": {
+          "origem": "dbo.tab_cliente.enderecocliente",
+          "sinonimos": [
+            "ENDERECOCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "bairrocliente": {
+          "origem": "dbo.tab_cliente.bairrocliente",
+          "sinonimos": [
+            "BAIRROCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "cepcliente": {
+          "origem": "dbo.tab_cliente.cepcliente",
+          "sinonimos": [
+            "CEPCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "emailcliente": {
+          "origem": "dbo.tab_cliente.emailcliente",
+          "sinonimos": [
+            "EMAILCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "limitecliente": {
+          "origem": "dbo.tab_cliente.limitecliente",
+          "sinonimos": [
+            "LIMITECLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "inscricaoestadcliente": {
+          "origem": "dbo.tab_cliente.inscricaoestadcliente",
+          "sinonimos": [
+            "INSCRICAOESTADCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "identidadecliente": {
+          "origem": "dbo.tab_cliente.identidadecliente",
+          "sinonimos": [
+            "IDENTIDADECLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "nascimentocliente": {
+          "origem": "dbo.tab_cliente.nascimentocliente",
+          "sinonimos": [
+            "NASCIMENTOCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "complementocliente": {
+          "origem": "dbo.tab_cliente.complementocliente",
+          "sinonimos": [
+            "COMPLEMENTOCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "telefonecliente": {
+          "origem": "dbo.tab_cliente.telefonecliente",
+          "sinonimos": [
+            "TELEFONECLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "celularcliente": {
+          "origem": "dbo.tab_cliente.celularcliente",
+          "sinonimos": [
+            "CELULARCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "fantasiaapelidocliente": {
+          "origem": "dbo.tab_cliente.fantasiaapelidocliente",
+          "sinonimos": [
+            "FANTASIAAPELIDOCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "datacadastrocliente": {
+          "origem": "dbo.tab_cliente.datacadastrocliente",
+          "sinonimos": [
+            "DATACADASTROCLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "codmunicipiocliente": {
+          "origem": "dbo.tab_cliente.codmunicipiocliente",
+          "sinonimos": [
+            "CODMUNICIPIOCLIENTE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cst_cfop": {
+      "origem_tabela": "lc_sistemas.cst",
+      "destino_tabela": "lc_sistemas.cst_cfop",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.cst.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "codigotributario": {
+          "origem": "lc_sistemas.cst.codigotributario",
+          "sinonimos": [
+            "CODIGOTRIBUTARIO"
+          ],
+          "tipo": "texto"
+        },
+        "tabela": {
+          "origem": "lc_sistemas.cst.tabela",
+          "sinonimos": [
+            "TABELA"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "dbo.tab_fornecedor",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "controlefor)": {
+          "origem": "dbo.tab_fornecedor.controlefor)",
+          "sinonimos": [
+            "CONTROLEFOR)"
+          ],
+          "tipo": "texto"
+        },
+        "empresafor": {
+          "origem": "dbo.tab_fornecedor.empresafor",
+          "sinonimos": [
+            "EMPRESAFOR"
+          ],
+          "tipo": "texto"
+        },
+        "cgcfor)": {
+          "origem": "dbo.tab_fornecedor.cgcfor)",
+          "sinonimos": [
+            "CGCFOR)"
+          ],
+          "tipo": "texto"
+        },
+        "enderecofor": {
+          "origem": "dbo.tab_fornecedor.enderecofor",
+          "sinonimos": [
+            "ENDERECOFOR"
+          ],
+          "tipo": "texto"
+        },
+        "bairrofor": {
+          "origem": "dbo.tab_fornecedor.bairrofor",
+          "sinonimos": [
+            "BAIRROFOR"
+          ],
+          "tipo": "texto"
+        },
+        "cepfor": {
+          "origem": "dbo.tab_fornecedor.cepfor",
+          "sinonimos": [
+            "CEPFOR"
+          ],
+          "tipo": "texto"
+        },
+        "contatofor": {
+          "origem": "dbo.tab_fornecedor.contatofor",
+          "sinonimos": [
+            "CONTATOFOR"
+          ],
+          "tipo": "texto"
+        },
+        "telefonefor": {
+          "origem": "dbo.tab_fornecedor.telefonefor",
+          "sinonimos": [
+            "TELEFONEFOR"
+          ],
+          "tipo": "texto"
+        },
+        "faxfor": {
+          "origem": "dbo.tab_fornecedor.faxfor",
+          "sinonimos": [
+            "FAXFOR"
+          ],
+          "tipo": "texto"
+        },
+        "inscestadfor": {
+          "origem": "dbo.tab_fornecedor.inscestadfor",
+          "sinonimos": [
+            "INSCESTADFOR"
+          ],
+          "tipo": "texto"
+        },
+        "emailfor": {
+          "origem": "dbo.tab_fornecedor.emailfor",
+          "sinonimos": [
+            "EMAILFOR"
+          ],
+          "tipo": "texto"
+        },
+        "numerofor": {
+          "origem": "dbo.tab_fornecedor.numerofor",
+          "sinonimos": [
+            "NUMEROFOR"
+          ],
+          "tipo": "texto"
+        },
+        "codmunicipiofor": {
+          "origem": "dbo.tab_fornecedor.codmunicipiofor",
+          "sinonimos": [
+            "CODMUNICIPIOFOR"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "dbo.tab_estoque",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.tab_estoque.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "pagar": {
+      "origem_tabela": "dbo.tab_pagar",
+      "destino_tabela": "lc_sistemas.pagar",
+      "campos": {
+        "codforpagar)": {
+          "origem": "dbo.tab_pagar.codforpagar)",
+          "sinonimos": [
+            "CODFORPAGAR)"
+          ],
+          "tipo": "texto"
+        },
+        "statuspagar": {
+          "origem": "dbo.tab_pagar.statuspagar",
+          "sinonimos": [
+            "STATUSPAGAR"
+          ],
+          "tipo": "texto"
+        },
+        "dataemissaopagar": {
+          "origem": "dbo.tab_pagar.dataemissaopagar",
+          "sinonimos": [
+            "DATAEMISSAOPAGAR"
+          ],
+          "tipo": "texto"
+        },
+        "vencimentopagar": {
+          "origem": "dbo.tab_pagar.vencimentopagar",
+          "sinonimos": [
+            "VENCIMENTOPAGAR"
+          ],
+          "tipo": "texto"
+        },
+        "parcelapagar)": {
+          "origem": "dbo.tab_pagar.parcelapagar)",
+          "sinonimos": [
+            "PARCELAPAGAR)"
+          ],
+          "tipo": "texto"
+        },
+        "valordividapagar": {
+          "origem": "dbo.tab_pagar.valordividapagar",
+          "sinonimos": [
+            "VALORDIVIDAPAGAR"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "dbo.tab_estoque",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "codigobarrasestoque)": {
+          "origem": "dbo.tab_estoque.codigobarrasestoque)",
+          "sinonimos": [
+            "CODIGOBARRASESTOQUE)"
+          ],
+          "tipo": "texto"
+        },
+        "codigoatacorigemestoque)": {
+          "origem": "dbo.tab_estoque.codigoatacorigemestoque)",
+          "sinonimos": [
+            "CODIGOATACORIGEMESTOQUE)"
+          ],
+          "tipo": "texto"
+        },
+        "produtoestoque": {
+          "origem": "dbo.tab_estoque.produtoestoque",
+          "sinonimos": [
+            "PRODUTOESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "datacadastroinfestoque": {
+          "origem": "dbo.tab_estoque.datacadastroinfestoque",
+          "sinonimos": [
+            "DATACADASTROINFESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "pesoestoque": {
+          "origem": "dbo.tab_estoque.pesoestoque",
+          "sinonimos": [
+            "PESOESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "precocomprainfestoque": {
+          "origem": "dbo.tab_estoque.precocomprainfestoque",
+          "sinonimos": [
+            "PRECOCOMPRAINFESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "qtdminimaestoque": {
+          "origem": "dbo.tab_estoque.qtdminimaestoque",
+          "sinonimos": [
+            "QTDMINIMAESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "saldoqtdestoque": {
+          "origem": "dbo.tab_estoque.saldoqtdestoque",
+          "sinonimos": [
+            "SALDOQTDESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "prcustoestoque": {
+          "origem": "dbo.tab_estoque.prcustoestoque",
+          "sinonimos": [
+            "PRCUSTOESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "prvendavarejo1estoque": {
+          "origem": "dbo.tab_estoque.prvendavarejo1estoque",
+          "sinonimos": [
+            "PRVENDAVAREJO1ESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "prvendavarejo2estoque": {
+          "origem": "dbo.tab_estoque.prvendavarejo2estoque",
+          "sinonimos": [
+            "PRVENDAVAREJO2ESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "prvendavarejo3estoque": {
+          "origem": "dbo.tab_estoque.prvendavarejo3estoque",
+          "sinonimos": [
+            "PRVENDAVAREJO3ESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "prvendavarejo4estoque": {
+          "origem": "dbo.tab_estoque.prvendavarejo4estoque",
+          "sinonimos": [
+            "PRVENDAVAREJO4ESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "aliquotaicmsestoque": {
+          "origem": "dbo.tab_estoque.aliquotaicmsestoque",
+          "sinonimos": [
+            "ALIQUOTAICMSESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "situacaotrbpisestoque": {
+          "origem": "dbo.tab_estoque.situacaotrbpisestoque",
+          "sinonimos": [
+            "SITUACAOTRBPISESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "situacaotrbconfinsestoque": {
+          "origem": "dbo.tab_estoque.situacaotrbconfinsestoque",
+          "sinonimos": [
+            "SITUACAOTRBCONFINSESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "ncmshestoque)": {
+          "origem": "dbo.tab_estoque.ncmshestoque)",
+          "sinonimos": [
+            "NCMSHESTOQUE)"
+          ],
+          "tipo": "texto"
+        },
+        "cestestoque)": {
+          "origem": "dbo.tab_estoque.cestestoque)",
+          "sinonimos": [
+            "CESTESTOQUE)"
+          ],
+          "tipo": "texto"
+        },
+        "unidadeestoque)": {
+          "origem": "dbo.tab_estoque.unidadeestoque)",
+          "sinonimos": [
+            "UNIDADEESTOQUE)"
+          ],
+          "tipo": "texto"
+        },
+        "fornecedorestoque": {
+          "origem": "dbo.tab_estoque.fornecedorestoque",
+          "sinonimos": [
+            "FORNECEDORESTOQUE"
+          ],
+          "tipo": "texto"
+        },
+        "csticmsestoque)": {
+          "origem": "dbo.tab_estoque.CSTICMSEstoque)",
+          "sinonimos": [
+            "CSTICMSESTOQUE)"
+          ],
+          "tipo": "texto"
+        },
+        "situacaotrbestoque)": {
+          "origem": "dbo.tab_estoque.situacaotrbestoque)",
+          "sinonimos": [
+            "SITUACAOTRBESTOQUE)"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "receber": {
+      "origem_tabela": "dbo.tab_receber",
+      "destino_tabela": "lc_sistemas.receber",
+      "campos": {
+        "controleclientereceber)": {
+          "origem": "dbo.tab_receber.controleclientereceber)",
+          "sinonimos": [
+            "CONTROLECLIENTERECEBER)"
+          ],
+          "tipo": "texto"
+        },
+        "numerodocreceber)": {
+          "origem": "dbo.tab_receber.numerodocreceber)",
+          "sinonimos": [
+            "NUMERODOCRECEBER)"
+          ],
+          "tipo": "texto"
+        },
+        "statusreceber": {
+          "origem": "dbo.tab_receber.statusreceber",
+          "sinonimos": [
+            "STATUSRECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "dataemissaoreceber": {
+          "origem": "dbo.tab_receber.dataemissaoreceber",
+          "sinonimos": [
+            "DATAEMISSAORECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "vencimentoreceber": {
+          "origem": "dbo.tab_receber.vencimentoreceber",
+          "sinonimos": [
+            "VENCIMENTORECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "parcelareceber)": {
+          "origem": "dbo.tab_receber.parcelareceber)",
+          "sinonimos": [
+            "PARCELARECEBER)"
+          ],
+          "tipo": "texto"
+        },
+        "valordividareceber": {
+          "origem": "dbo.tab_receber.valordividareceber",
+          "sinonimos": [
+            "VALORDIVIDARECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "valorreceber": {
+          "origem": "dbo.tab_receber.valorreceber",
+          "sinonimos": [
+            "VALORRECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "totalpagoreceber": {
+          "origem": "dbo.tab_receber.totalpagoreceber",
+          "sinonimos": [
+            "TOTALPAGORECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "jurosreceber": {
+          "origem": "dbo.tab_receber.jurosreceber",
+          "sinonimos": [
+            "JUROSRECEBER"
+          ],
+          "tipo": "texto"
+        },
+        "valorapagarreceber": {
+          "origem": "dbo.tab_receber.valorapagarreceber",
+          "sinonimos": [
+            "VALORAPAGARRECEBER"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "dbo.tab_estoque",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "distinct": {
+          "origem": "dbo.tab_estoque.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

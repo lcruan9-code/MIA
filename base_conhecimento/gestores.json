@@ -1,0 +1,347 @@
+{
+  "sistema": "gestores",
+  "nome_completo": "GESTORES",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../gestores/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "PostgreSQL",
+    "tabelas": [
+      "CAD_UNIDADE",
+      "CRB_DOCUMENTO",
+      "EST_GRUPO",
+      "EST_MARCA",
+      "EST_PRODUTO",
+      "EST_SUBGRUPO",
+      "PES_DOCUMENTO"
+    ]
+  },
+  "entidades": {
+    "categoria": {
+      "origem_tabela": "est_grupo",
+      "destino_tabela": "lc_sistemas.categoria",
+      "campos": {
+        "distinct": {
+          "origem": "est_grupo.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cest": {
+      "origem_tabela": "est_produto",
+      "destino_tabela": "lc_sistemas.cest",
+      "campos": {
+        "distinct": {
+          "origem": "est_produto.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "pes_documento",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "id_pessoa": {
+          "origem": "pes_documento.id_pessoa",
+          "sinonimos": [
+            "ID_PESSOA"
+          ],
+          "tipo": "texto"
+        },
+        "cod_pessoa": {
+          "origem": "pes_documento.cod_pessoa",
+          "sinonimos": [
+            "COD_PESSOA"
+          ],
+          "tipo": "texto"
+        },
+        "razao_social": {
+          "origem": "pes_documento.razao_social",
+          "sinonimos": [
+            "RAZAO_SOCIAL"
+          ],
+          "tipo": "texto"
+        },
+        "fantasia": {
+          "origem": "pes_documento.fantasia",
+          "sinonimos": [
+            "FANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "pessoa": {
+          "origem": "pes_documento.pessoa",
+          "sinonimos": [
+            "PESSOA"
+          ],
+          "tipo": "texto"
+        },
+        "tipo": {
+          "origem": "pes_documento.tipo",
+          "sinonimos": [
+            "TIPO"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "pes_documento.endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "pes_documento.bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "pes_documento.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "cidade": {
+          "origem": "pes_documento.cidade",
+          "sinonimos": [
+            "CIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "uf": {
+          "origem": "pes_documento.uf",
+          "sinonimos": [
+            "UF"
+          ],
+          "tipo": "texto"
+        },
+        "complemento": {
+          "origem": "pes_documento.complemento",
+          "sinonimos": [
+            "COMPLEMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "pes_documento.numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "num_tel": {
+          "origem": "pes_documento.num_tel",
+          "sinonimos": [
+            "NUM_TEL"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fabricante": {
+      "origem_tabela": "est_marca",
+      "destino_tabela": "lc_sistemas.fabricante",
+      "campos": {
+        "distinct": {
+          "origem": "est_marca.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "est_produto",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "est_produto.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "est_produto",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "cod_produto": {
+          "origem": "est_produto.cod_produto",
+          "sinonimos": [
+            "COD_PRODUTO"
+          ],
+          "tipo": "texto"
+        },
+        "desc_produto": {
+          "origem": "est_produto.desc_produto",
+          "sinonimos": [
+            "DESC_PRODUTO"
+          ],
+          "tipo": "texto"
+        },
+        "cod_barra": {
+          "origem": "est_produto.cod_barra",
+          "sinonimos": [
+            "COD_BARRA"
+          ],
+          "tipo": "texto"
+        },
+        "ncm": {
+          "origem": "est_produto.ncm",
+          "sinonimos": [
+            "NCM"
+          ],
+          "tipo": "texto"
+        },
+        "cest": {
+          "origem": "est_produto.cest",
+          "sinonimos": [
+            "CEST"
+          ],
+          "tipo": "texto"
+        },
+        "id_grupo": {
+          "origem": "est_produto.id_grupo",
+          "sinonimos": [
+            "ID_GRUPO"
+          ],
+          "tipo": "texto"
+        },
+        "id_subgrupo": {
+          "origem": "est_produto.id_subgrupo",
+          "sinonimos": [
+            "ID_SUBGRUPO"
+          ],
+          "tipo": "texto"
+        },
+        "id_marca": {
+          "origem": "est_produto.id_marca",
+          "sinonimos": [
+            "ID_MARCA"
+          ],
+          "tipo": "texto"
+        },
+        "id_unidade": {
+          "origem": "est_produto.id_unidade",
+          "sinonimos": [
+            "ID_UNIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "preco_venda)": {
+          "origem": "est_produto.preco_venda)",
+          "sinonimos": [
+            "PRECO_VENDA)"
+          ],
+          "tipo": "texto"
+        },
+        "preco_custo)": {
+          "origem": "est_produto.preco_custo)",
+          "sinonimos": [
+            "PRECO_CUSTO)"
+          ],
+          "tipo": "texto"
+        },
+        "preco_compra)": {
+          "origem": "est_produto.preco_compra)",
+          "sinonimos": [
+            "PRECO_COMPRA)"
+          ],
+          "tipo": "texto"
+        },
+        "0)": {
+          "origem": "est_produto.0)",
+          "sinonimos": [
+            "0)"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "receber": {
+      "origem_tabela": "crb_documento",
+      "destino_tabela": "lc_sistemas.receber",
+      "campos": {
+        "id_pessoa": {
+          "origem": "crb_documento.id_pessoa",
+          "sinonimos": [
+            "ID_PESSOA"
+          ],
+          "tipo": "texto"
+        },
+        "documento": {
+          "origem": "crb_documento.documento",
+          "sinonimos": [
+            "DOCUMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "data_emissao": {
+          "origem": "crb_documento.data_emissao",
+          "sinonimos": [
+            "DATA_EMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "data_vencimento": {
+          "origem": "crb_documento.data_vencimento",
+          "sinonimos": [
+            "DATA_VENCIMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "valor_original": {
+          "origem": "crb_documento.valor_original",
+          "sinonimos": [
+            "VALOR_ORIGINAL"
+          ],
+          "tipo": "texto"
+        },
+        "valor_pago": {
+          "origem": "crb_documento.valor_pago",
+          "sinonimos": [
+            "VALOR_PAGO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "subcategoria": {
+      "origem_tabela": "est_subgrupo",
+      "destino_tabela": "lc_sistemas.subcategoria",
+      "campos": {
+        "distinct": {
+          "origem": "est_subgrupo.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "cad_unidade",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "distinct": {
+          "origem": "cad_unidade.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

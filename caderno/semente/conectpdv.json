@@ -1,0 +1,39 @@
+{
+  "sistema": "conectpdv",
+  "nome_completo": "CONECTPDV",
+  "chave_no_portal": "conectpdv",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.conectpdv",
+  "origem": {
+    "sgbd": "Firebird / SQL Server (herdado do pacote syspdv)",
+    "observacao": "sem armadilha registrada — confirmar com o usuario na primeira migracao"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "categoria",
+    "unidade",
+    "fabricante"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "cadastrocliente",
+    "cadastrodescricao",
+    "cadastrofornecedor",
+    "cadastrosetores",
+    "conta",
+    "fabricantes"
+  ],
+  "steps": [
+    "ConectPdvCategoriaStep",
+    "ConectPdvCidadeResolver",
+    "ConectPdvClienteStep",
+    "ConectPdvFabricanteStep",
+    "ConectPdvFornecedorStep",
+    "ConectPdvProdutoStep",
+    "ConectPdvReceberStep",
+    "ConectPdvUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

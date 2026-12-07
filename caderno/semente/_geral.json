@@ -1,0 +1,105 @@
+{
+  "escopo": "regras_que_valem_para_qualquer_sistema_de_origem",
+  "regras": [
+    {
+      "assunto": "tributacao_por_regime",
+      "regra": "id_cst e id_cfop do produto ramificam pelo REGIME escolhido no portal (SIMPLES ou NORMAL). Nunca por heuristica do tipo 'normal vence'.",
+      "excecao": "MODERNIZA e' excecao: a origem nao tem CST, entao usa valores fixos (15/289).",
+      "violacao_conhecida": "GDOOR VIOLA esta regra e foi CLASSIFICADO COMO BUG pelo Ruan (2026-08-26), nao como excecao: o GdoorProdutoStep (linhas 147-157) nao le regime nenhum da config — usa a heuristica 'NORMAL vence' (tenta mapaCstA, cai para mapaCstB so' se A nao resolver). Correcao proposta documentada em docs/BUGS_WORKER_A_CORRIGIR.md. NAO corrigida ainda: o worker-java e' outro projeto e exige confirmacao explicita antes de alterar.",
+      "confianca": 1.0,
+      "fonte": "padrao_do_worker"
+    },
+    {
+      "assunto": "telefones",
+      "regra": "Telefones do cliente e do fornecedor vao SEMPRE para os campos proprios, mesmo quando o .txt do cliente joga tudo na observacao.",
+      "confianca": 1.0,
+      "fonte": "decisao_de_projeto"
+    },
+    {
+      "assunto": "consumidor_final",
+      "regra": "O cliente 'CONSUMIDOR FINAL' (balcao) nao e' migrado - o LC ja tem o seu padrao. As contas a receber ligadas a ele somem junto.",
+      "confianca": 1.0,
+      "fonte": "decisao_de_projeto"
+    },
+    {
+      "assunto": "leitura_numerica",
+      "regra": "Nunca ler numero direto da origem com getInt/getDouble. Codigo e codigo de barras usam StepBase.toIntOrNull; valor monetario em formato brasileiro usa numBR.",
+      "motivo": "Origem legada guarda numero como texto sujo, e a conversao direta derruba o step inteiro.",
+      "confianca": 1.0,
+      "fonte": "incidente_documentado_producao"
+    },
+    {
+      "assunto": "unidade",
+      "regra": "unidade.descricao e' SEMPRE truncada em 6 caracteres no INSERT. Acima disso quebra a tela de produtos do LC.",
+      "confianca": 1.0,
+      "fonte": "incidente_documentado_producao"
+    },
+    {
+      "assunto": "firebird_coluna_de_codigo",
+      "regra": "No Firebird, nunca comparar coluna de codigo (COD_NCM, COD_CEST, CST, CFOP) com numero no SQL.",
+      "motivo": "Se a coluna for texto, o Firebird tenta CAST de cada linha e estoura em valor vazio (ISC 335544334), abortando o step inteiro fora do try/catch por linha.",
+      "como_fazer_certo": "SELECT CAST(col AS VARCHAR(20)) ... WHERE col IS NOT NULL, e filtrar vazio/zerado no Java.",
+      "confianca": 1.0,
+      "fonte": "incidente_documentado_producao"
+    },
+    {
+      "assunto": "diagnostico_antes_de_corrigir",
+      "regra": "Antes de concluir que um step trouxe pouco dado, conferir nos DADOS da origem se e' bug ou se a origem so tem aquilo.",
+      "exemplo": "Caso PRODO (jul/2026): 'nao veio contas a receber' - a tabela CRECEBER tinha 1 registro, porque as 46 vendas eram todas a vista. A migracao estava correta.",
+      "confianca": 1.0,
+      "fonte": "incidente_documentado_producao"
+    },
+    {
+      "assunto": "isolamento_entre_sistemas",
+      "regra": "Cada sistema tem pacote e steps proprios. So StepBase e o nucleo sao reaproveitados - steps de negocio nunca sao compartilhados.",
+      "confianca": 1.0,
+      "fonte": "decisao_de_arquitetura"
+    },
+    {
+      "assunto": "engines_por_formato",
+      "regra": "O formato do arquivo decide o gerenciador: .FDB/.FBK -> GerenciadorFirebird; .BAK/.MDF+.LDF -> GerenciadorSqlServer; dump .sql do MySQL -> GerenciadorMysqlDump; PostgreSQL -> GerenciadorPostgres; dump MongoDB -> GerenciadorDigisat; .MDB (Access) -> staging via python access-parser.",
+      "detalhe": "Se o usuario mandar um arquivo cujo formato voce nao reconhece, PERGUNTE. Nao chute o gerenciador: escolher errado da erro de conexao que parece 'worker parado' e manda o suporte cacar problema no lugar errado.",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    },
+    {
+      "assunto": "firebird_versao_por_ods",
+      "regra": "Firebird nao abre banco de ODS mais novo que a engine. O worker detecta o ODS pelo erro isc_wrong_ods (335544379) e TROCA de versao sozinho (GerenciadorFirebird.trocarParaVersao). Versoes disponiveis: 2.5.9, 3.0.14, 4.0.6, 5.0.3.",
+      "detalhe": "ODS 10.x = FB 1.x -> usar FB25. ODS 11.0 = FB 2.0 -> FB25. ODS 11.1 = FB 2.1 -> FB25. ODS 11.2 = FB 2.5 -> FB25. ODS 12 = FB 3.0 -> FB30. ODS 13 = FB 4.0 -> FB40. Quando precisa subir de ODS 11.2 para 12.2, o caminho e' gbak (backup/restore), nao troca de engine. Se o erro for de ODS, NAO diga que o banco esta corrompido.",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    },
+    {
+      "assunto": "firebird_porta_e_docker",
+      "regra": "Firebird escuta na 3050. Em Docker o entrypoint sobe o firebird3.0 e confere com 'nc -z localhost 3050' antes de seguir; se o init.d falhar, tenta start-stop-daemon. Local, o worker usa modo embedded quando possivel.",
+      "detalhe": "Reconhecimento de sistema que exige servidor proprio (ex: RESULTH, que precisa de fbserver 2.5) usa porta separada para nao brigar com a instalacao do usuario. Se a conexao falhar, confira se a porta responde ANTES de culpar o arquivo.",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    },
+    {
+      "assunto": "cadeado_de_role",
+      "regra": "Alguns bancos vem com ROLE SYSDBA bloqueada (GFIL, SYMAC). Nao adianta insistir com SYSDBA/masterkey: abra em modo embedded com o usuario da aplicacao (GFIL -> GFILMASTER; SYMAC -> usuario SYMAC do security2.fdb local).",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    },
+    {
+      "assunto": "transliteracao_firebird",
+      "regra": "Erro ISC 335544565 (Cannot transliterate) em texto legado se resolve com CAST da coluna para CHARACTER SET OCTETS e leitura leniente em WIN-1252 (StepBase.octets). Nao e' corrupcao do banco.",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    },
+    {
+      "assunto": "isolamento_por_sistema",
+      "regra": "Cada sistema de origem tem pasta e steps proprios no worker. Reusar so' o StepBase e o nucleo. Nunca alterar o step de um sistema para atender outro: quebra migracao que ja estava validada em producao.",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    },
+    {
+      "assunto": "selecao_de_tabelas",
+      "regra": "Sempre informe as tabelas selecionadas ao worker. Selecao vazia faz temSelecao() dar falso e o dump final sai com o schema INTEIRO — importar esse .sql apaga produto/estoque/receber do cliente numa migracao so' de cliente.",
+      "detalhe": "Algumas entidades ligam outras: RECEBER liga CLIENTE, PAGAR liga FORNECEDORES. Avise o usuario quando isso acontecer.",
+      "confianca": 1.0,
+      "fonte": "worker_java_migrador_web_local"
+    }
+  ]
+}

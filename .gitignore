@@ -1,0 +1,32 @@
+# Segredos — nunca versionar
+agent/.env
+agent/.env.*
+!agent/.env.example
+chat/.env.local
+
+# Ambientes e builds
+agent/.venv/
+chat/node_modules/
+chat/.next/
+*.tsbuildinfo
+*.egg-info/
+.pytest_cache/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+
+# Runtime e crash dumps
+logs/*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Arquivos de cliente staged temporariamente (planilhas aguardando mapeamento) — nunca versionar
+agent/uploads/
+
+# Drivers baixados automaticamente pela MIA
+agent/drivers/
+
+# O que a MIA aprendeu sozinha e indice vetorial local ficam fora do repositorio nesta fase
+caderno/aprendido/
+caderno/indice/

@@ -1,0 +1,684 @@
+{
+  "sistema": "sti3",
+  "nome_completo": "STI3",
+  "fonte": "extraido automaticamente de worker-java/src/br/com/lcsistemas/.../sti3/step/",
+  "papel": "bootstrap_automatico",
+  "origem": {
+    "sgbd": "MySQL",
+    "tabelas": [
+      "LC_SISTEMAS.CST",
+      "STI3DATABASE.CLIENTES",
+      "STI3DATABASE.COND_PAGTO",
+      "STI3DATABASE.COND_PAGTO_PAGAR",
+      "STI3DATABASE.ESTOQUE",
+      "STI3DATABASE.FORNECEDORES",
+      "STI3DATABASE.GRUPOS",
+      "STI3DATABASE.MARCAS",
+      "STI3DATABASE.PRODUTOS",
+      "STI3DATABASE.UNIDADES_MEDIDAS"
+    ]
+  },
+  "entidades": {
+    "categoria": {
+      "origem_tabela": "sti3database.grupos",
+      "destino_tabela": "lc_sistemas.categoria",
+      "campos": {
+        "distinct": {
+          "origem": "sti3database.grupos.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cest": {
+      "origem_tabela": "sti3database.produtos",
+      "destino_tabela": "lc_sistemas.cest",
+      "campos": {
+        "distinct": {
+          "origem": "sti3database.produtos.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cliente": {
+      "origem_tabela": "sti3database.clientes",
+      "destino_tabela": "lc_sistemas.cliente",
+      "campos": {
+        "codigo_cliente": {
+          "origem": "sti3database.clientes.codigo_cliente",
+          "sinonimos": [
+            "CODIGO_CLIENTE"
+          ],
+          "tipo": "texto"
+        },
+        "nome": {
+          "origem": "sti3database.clientes.nome",
+          "sinonimos": [
+            "NOME"
+          ],
+          "tipo": "texto"
+        },
+        "data": {
+          "origem": "sti3database.clientes.data",
+          "sinonimos": [
+            "DATA"
+          ],
+          "tipo": "texto"
+        },
+        "logradouro": {
+          "origem": "sti3database.clientes.logradouro",
+          "sinonimos": [
+            "LOGRADOURO"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "sti3database.clientes.numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "complemento": {
+          "origem": "sti3database.clientes.complemento",
+          "sinonimos": [
+            "COMPLEMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "sti3database.clientes.bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "sti3database.clientes.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "fone": {
+          "origem": "sti3database.clientes.fone",
+          "sinonimos": [
+            "FONE"
+          ],
+          "tipo": "texto"
+        },
+        "fax": {
+          "origem": "sti3database.clientes.fax",
+          "sinonimos": [
+            "FAX"
+          ],
+          "tipo": "texto"
+        },
+        "celular": {
+          "origem": "sti3database.clientes.celular",
+          "sinonimos": [
+            "CELULAR"
+          ],
+          "tipo": "texto"
+        },
+        "contato": {
+          "origem": "sti3database.clientes.contato",
+          "sinonimos": [
+            "CONTATO"
+          ],
+          "tipo": "texto"
+        },
+        "email": {
+          "origem": "sti3database.clientes.email",
+          "sinonimos": [
+            "EMAIL"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj_cpf": {
+          "origem": "sti3database.clientes.cnpj_cpf",
+          "sinonimos": [
+            "CNPJ_CPF"
+          ],
+          "tipo": "texto"
+        },
+        "insc_rg": {
+          "origem": "sti3database.clientes.insc_rg",
+          "sinonimos": [
+            "INSC_RG"
+          ],
+          "tipo": "texto"
+        },
+        "fantasia": {
+          "origem": "sti3database.clientes.fantasia",
+          "sinonimos": [
+            "FANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "obs": {
+          "origem": "sti3database.clientes.obs",
+          "sinonimos": [
+            "OBS"
+          ],
+          "tipo": "texto"
+        },
+        "limitecredito": {
+          "origem": "sti3database.clientes.limiteCredito",
+          "sinonimos": [
+            "LIMITECREDITO"
+          ],
+          "tipo": "texto"
+        },
+        "datacadastro": {
+          "origem": "sti3database.clientes.dataCadastro",
+          "sinonimos": [
+            "DATACADASTRO"
+          ],
+          "tipo": "texto"
+        },
+        "codcidade": {
+          "origem": "sti3database.clientes.codCidade",
+          "sinonimos": [
+            "CODCIDADE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "cst_cfop": {
+      "origem_tabela": "lc_sistemas.cst",
+      "destino_tabela": "lc_sistemas.cst_cfop",
+      "campos": {
+        "id": {
+          "origem": "lc_sistemas.cst.id",
+          "sinonimos": [
+            "ID"
+          ],
+          "tipo": "texto"
+        },
+        "codigotributario": {
+          "origem": "lc_sistemas.cst.codigotributario",
+          "sinonimos": [
+            "CODIGOTRIBUTARIO"
+          ],
+          "tipo": "texto"
+        },
+        "tabela": {
+          "origem": "lc_sistemas.cst.tabela",
+          "sinonimos": [
+            "TABELA"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fabricante": {
+      "origem_tabela": "sti3database.marcas",
+      "destino_tabela": "lc_sistemas.fabricante",
+      "campos": {
+        "distinct": {
+          "origem": "sti3database.marcas.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "fornecedor": {
+      "origem_tabela": "sti3database.fornecedores",
+      "destino_tabela": "lc_sistemas.fornecedor",
+      "campos": {
+        "codigo": {
+          "origem": "sti3database.fornecedores.codigo",
+          "sinonimos": [
+            "CODIGO"
+          ],
+          "tipo": "texto"
+        },
+        "razao": {
+          "origem": "sti3database.fornecedores.razao",
+          "sinonimos": [
+            "RAZAO"
+          ],
+          "tipo": "texto"
+        },
+        "fantasia": {
+          "origem": "sti3database.fornecedores.fantasia",
+          "sinonimos": [
+            "FANTASIA"
+          ],
+          "tipo": "texto"
+        },
+        "endereco": {
+          "origem": "sti3database.fornecedores.endereco",
+          "sinonimos": [
+            "ENDERECO"
+          ],
+          "tipo": "texto"
+        },
+        "numero": {
+          "origem": "sti3database.fornecedores.numero",
+          "sinonimos": [
+            "NUMERO"
+          ],
+          "tipo": "texto"
+        },
+        "bairro": {
+          "origem": "sti3database.fornecedores.bairro",
+          "sinonimos": [
+            "BAIRRO"
+          ],
+          "tipo": "texto"
+        },
+        "cep": {
+          "origem": "sti3database.fornecedores.cep",
+          "sinonimos": [
+            "CEP"
+          ],
+          "tipo": "texto"
+        },
+        "cnpj": {
+          "origem": "sti3database.fornecedores.cnpj",
+          "sinonimos": [
+            "CNPJ"
+          ],
+          "tipo": "texto"
+        },
+        "insc_est": {
+          "origem": "sti3database.fornecedores.insc_est",
+          "sinonimos": [
+            "INSC_EST"
+          ],
+          "tipo": "texto"
+        },
+        "fone": {
+          "origem": "sti3database.fornecedores.fone",
+          "sinonimos": [
+            "FONE"
+          ],
+          "tipo": "texto"
+        },
+        "fax": {
+          "origem": "sti3database.fornecedores.fax",
+          "sinonimos": [
+            "FAX"
+          ],
+          "tipo": "texto"
+        },
+        "contato": {
+          "origem": "sti3database.fornecedores.contato",
+          "sinonimos": [
+            "CONTATO"
+          ],
+          "tipo": "texto"
+        },
+        "celular": {
+          "origem": "sti3database.fornecedores.celular",
+          "sinonimos": [
+            "CELULAR"
+          ],
+          "tipo": "texto"
+        },
+        "email": {
+          "origem": "sti3database.fornecedores.email",
+          "sinonimos": [
+            "EMAIL"
+          ],
+          "tipo": "texto"
+        },
+        "codcidade": {
+          "origem": "sti3database.fornecedores.codCidade",
+          "sinonimos": [
+            "CODCIDADE"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "ncm": {
+      "origem_tabela": "sti3database.produtos",
+      "destino_tabela": "lc_sistemas.ncm",
+      "campos": {
+        "distinct": {
+          "origem": "sti3database.produtos.DISTINCT",
+          "sinonimos": [
+            "DISTINCT"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "pagar": {
+      "origem_tabela": "sti3database.cond_pagto_pagar",
+      "destino_tabela": "lc_sistemas.pagar",
+      "campos": {
+        "parcela": {
+          "origem": "sti3database.cond_pagto_pagar.parcela",
+          "sinonimos": [
+            "PARCELA"
+          ],
+          "tipo": "texto"
+        },
+        "vencimento": {
+          "origem": "sti3database.cond_pagto_pagar.vencimento",
+          "sinonimos": [
+            "VENCIMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "valor": {
+          "origem": "sti3database.cond_pagto_pagar.valor",
+          "sinonimos": [
+            "VALOR"
+          ],
+          "tipo": "texto"
+        },
+        "valorpagto": {
+          "origem": "sti3database.cond_pagto_pagar.valorPagto",
+          "sinonimos": [
+            "VALORPAGTO"
+          ],
+          "tipo": "texto"
+        },
+        "desconto": {
+          "origem": "sti3database.cond_pagto_pagar.desconto",
+          "sinonimos": [
+            "DESCONTO"
+          ],
+          "tipo": "texto"
+        },
+        "competencia": {
+          "origem": "sti3database.cond_pagto_pagar.competencia",
+          "sinonimos": [
+            "COMPETENCIA"
+          ],
+          "tipo": "texto"
+        },
+        "dataemissao": {
+          "origem": "sti3database.cond_pagto_pagar.dataEmissao",
+          "sinonimos": [
+            "DATAEMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "documento": {
+          "origem": "sti3database.cond_pagto_pagar.documento",
+          "sinonimos": [
+            "DOCUMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "codfor": {
+          "origem": "sti3database.cond_pagto_pagar.codFor",
+          "sinonimos": [
+            "CODFOR"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "produto": {
+      "origem_tabela": "sti3database.estoque",
+      "destino_tabela": "lc_sistemas.produto",
+      "campos": {
+        "codprod": {
+          "origem": "sti3database.estoque.codProd",
+          "sinonimos": [
+            "CODPROD"
+          ],
+          "tipo": "texto"
+        },
+        "quantidade": {
+          "origem": "sti3database.estoque.quantidade",
+          "sinonimos": [
+            "QUANTIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "precoaprazo": {
+          "origem": "sti3database.estoque.precoAPrazo",
+          "sinonimos": [
+            "PRECOAPRAZO"
+          ],
+          "tipo": "texto"
+        },
+        "precoavista": {
+          "origem": "sti3database.estoque.precoAVista",
+          "sinonimos": [
+            "PRECOAVISTA"
+          ],
+          "tipo": "texto"
+        },
+        "estminimo": {
+          "origem": "sti3database.estoque.estMinimo",
+          "sinonimos": [
+            "ESTMINIMO"
+          ],
+          "tipo": "texto"
+        },
+        "precoatacado": {
+          "origem": "sti3database.estoque.precoAtacado",
+          "sinonimos": [
+            "PRECOATACADO"
+          ],
+          "tipo": "texto"
+        },
+        "ultimoprecocompra": {
+          "origem": "sti3database.estoque.ultimoPrecoCompra",
+          "sinonimos": [
+            "ULTIMOPRECOCOMPRA"
+          ],
+          "tipo": "texto"
+        },
+        "precopromocao": {
+          "origem": "sti3database.estoque.precoPromocao",
+          "sinonimos": [
+            "PRECOPROMOCAO"
+          ],
+          "tipo": "texto"
+        },
+        "precocusto": {
+          "origem": "sti3database.estoque.precoCusto",
+          "sinonimos": [
+            "PRECOCUSTO"
+          ],
+          "tipo": "texto"
+        },
+        "codigobarrasfornecedor": {
+          "origem": "sti3database.estoque.codigoBarrasFornecedor",
+          "sinonimos": [
+            "CODIGOBARRASFORNECEDOR"
+          ],
+          "tipo": "texto"
+        },
+        "descricao": {
+          "origem": "sti3database.estoque.descricao",
+          "sinonimos": [
+            "DESCRICAO"
+          ],
+          "tipo": "texto"
+        },
+        "referencia": {
+          "origem": "sti3database.estoque.referencia",
+          "sinonimos": [
+            "REFERENCIA"
+          ],
+          "tipo": "texto"
+        },
+        "pesoliq": {
+          "origem": "sti3database.estoque.pesoLiq",
+          "sinonimos": [
+            "PESOLIQ"
+          ],
+          "tipo": "texto"
+        },
+        "pesobruto": {
+          "origem": "sti3database.estoque.pesoBruto",
+          "sinonimos": [
+            "PESOBRUTO"
+          ],
+          "tipo": "texto"
+        },
+        "datacadastro": {
+          "origem": "sti3database.estoque.dataCadastro",
+          "sinonimos": [
+            "DATACADASTRO"
+          ],
+          "tipo": "texto"
+        },
+        "comissao": {
+          "origem": "sti3database.estoque.comissao",
+          "sinonimos": [
+            "COMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "aliquotapis": {
+          "origem": "sti3database.estoque.aliquotaPIS",
+          "sinonimos": [
+            "ALIQUOTAPIS"
+          ],
+          "tipo": "texto"
+        },
+        "aliquotacofins": {
+          "origem": "sti3database.estoque.aliquotaCofins",
+          "sinonimos": [
+            "ALIQUOTACOFINS"
+          ],
+          "tipo": "texto"
+        },
+        "clasfiscal": {
+          "origem": "sti3database.estoque.clasFiscal",
+          "sinonimos": [
+            "CLASFISCAL"
+          ],
+          "tipo": "texto"
+        },
+        "codgrupo": {
+          "origem": "sti3database.estoque.codGrupo",
+          "sinonimos": [
+            "CODGRUPO"
+          ],
+          "tipo": "texto"
+        },
+        "codmarca": {
+          "origem": "sti3database.estoque.codMarca",
+          "sinonimos": [
+            "CODMARCA"
+          ],
+          "tipo": "texto"
+        },
+        "unidade": {
+          "origem": "sti3database.estoque.unidade",
+          "sinonimos": [
+            "UNIDADE"
+          ],
+          "tipo": "texto"
+        },
+        "codigocest": {
+          "origem": "sti3database.estoque.codigoCEST",
+          "sinonimos": [
+            "CODIGOCEST"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "receber": {
+      "origem_tabela": "sti3database.cond_pagto",
+      "destino_tabela": "lc_sistemas.receber",
+      "campos": {
+        "numdocto": {
+          "origem": "sti3database.cond_pagto.numDocto",
+          "sinonimos": [
+            "NUMDOCTO"
+          ],
+          "tipo": "texto"
+        },
+        "dataemissao": {
+          "origem": "sti3database.cond_pagto.dataEmissao",
+          "sinonimos": [
+            "DATAEMISSAO"
+          ],
+          "tipo": "texto"
+        },
+        "vencimento": {
+          "origem": "sti3database.cond_pagto.vencimento",
+          "sinonimos": [
+            "VENCIMENTO"
+          ],
+          "tipo": "texto"
+        },
+        "parcela": {
+          "origem": "sti3database.cond_pagto.parcela",
+          "sinonimos": [
+            "PARCELA"
+          ],
+          "tipo": "texto"
+        },
+        "valor": {
+          "origem": "sti3database.cond_pagto.valor",
+          "sinonimos": [
+            "VALOR"
+          ],
+          "tipo": "texto"
+        },
+        "valorpagto": {
+          "origem": "sti3database.cond_pagto.valorPagto",
+          "sinonimos": [
+            "VALORPAGTO"
+          ],
+          "tipo": "texto"
+        },
+        "desconto": {
+          "origem": "sti3database.cond_pagto.desconto",
+          "sinonimos": [
+            "DESCONTO"
+          ],
+          "tipo": "texto"
+        },
+        "codvenda": {
+          "origem": "sti3database.cond_pagto.codVenda",
+          "sinonimos": [
+            "CODVENDA"
+          ],
+          "tipo": "texto"
+        },
+        "codcli": {
+          "origem": "sti3database.cond_pagto.codCli",
+          "sinonimos": [
+            "CODCLI"
+          ],
+          "tipo": "texto"
+        }
+      }
+    },
+    "unidade": {
+      "origem_tabela": "sti3database.unidades_medidas",
+      "destino_tabela": "lc_sistemas.unidade",
+      "campos": {
+        "un_medida": {
+          "origem": "sti3database.unidades_medidas.un_medida",
+          "sinonimos": [
+            "UN_MEDIDA"
+          ],
+          "tipo": "texto"
+        },
+        "descricao": {
+          "origem": "sti3database.unidades_medidas.descricao",
+          "sinonimos": [
+            "DESCRICAO"
+          ],
+          "tipo": "texto"
+        }
+      }
+    }
+  }
+}

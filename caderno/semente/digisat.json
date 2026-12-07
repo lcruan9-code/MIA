@@ -1,0 +1,52 @@
+{
+  "sistema": "digisat",
+  "nome_completo": "DIGISAT",
+  "chave_no_portal": "digisat",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.digisat",
+  "origem": {
+    "sgbd": "mysql",
+    "schema": "",
+    "banco_no_container": "digisat",
+    "observacao": "MySQL restaurado em container Docker.",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "estoque",
+    "unidade",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "adaptativos",
+    "estoques",
+    "estoques_quantidades",
+    "operacoes_fiscais",
+    "pessoas",
+    "precos",
+    "produtos_servicos",
+    "produtos_servicos_codigos_barras_alternativos",
+    "produtos_servicos_empresa",
+    "relacoes_produto_fornecedor",
+    "tributacoes_estadual",
+    "tributacoes_estadual_ufs_tributacao",
+    "tributacoes_federal",
+    "tributacoes_ipi",
+    "tributacoes_piscofins"
+  ],
+  "steps": [
+    "DigisatCestStep",
+    "DigisatCidadeResolver",
+    "DigisatClienteStep",
+    "DigisatCstCfopStep",
+    "DigisatEstoqueStep",
+    "DigisatFornecedorStep",
+    "DigisatNcmStep",
+    "DigisatProdutoStep",
+    "DigisatUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

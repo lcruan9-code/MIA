@@ -1,0 +1,50 @@
+{
+  "sistema": "resulth",
+  "nome_completo": "RESULTH",
+  "chave_no_portal": "resulth",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.resulth",
+  "origem": {
+    "sgbd": "Firebird (da nota curada, nao do codigo)",
+    "observacao": "Firebird 2.5 ODS 11.2, dialeto 1. Tributacao por CSOSN. Estoque somado do COMPPROD (grade). Reconhecimento exige fbserver 2.5 em porta propria."
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "receber",
+    "pagar",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "cadfabr",
+    "cidades",
+    "clasfisc",
+    "compprod",
+    "docupag",
+    "docurec",
+    "fornece",
+    "gruprod",
+    "ing",
+    "produtodetalhe",
+    "subgrup"
+  ],
+  "steps": [
+    "ResulthCategoriaStep",
+    "ResulthCestStep",
+    "ResulthClienteStep",
+    "ResulthFabricanteStep",
+    "ResulthFornecedorStep",
+    "ResulthNcmStep",
+    "ResulthPagarStep",
+    "ResulthProdutoStep",
+    "ResulthReceberStep",
+    "ResulthStepBase",
+    "ResulthSubcategoriaStep",
+    "ResulthUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}

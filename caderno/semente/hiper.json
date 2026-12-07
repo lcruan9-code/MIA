@@ -1,0 +1,39 @@
+{
+  "sistema": "hiper",
+  "nome_completo": "HIPER",
+  "chave_no_portal": "hiper",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.hiper",
+  "origem": {
+    "sgbd": "sqlserver",
+    "schema": "dbo",
+    "banco_no_container": "hiper",
+    "observacao": "SQL Server restaurado em container Docker (.bak/.mdf).",
+    "fonte": "RegistroSistemas.java (registro autoritativo do worker)"
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "dbo"
+  ],
+  "steps": [
+    "HiperCategoriaStep",
+    "HiperCestStep",
+    "HiperCidadeResolver",
+    "HiperClienteStep",
+    "HiperFabricanteStep",
+    "HiperFornecedorStep",
+    "HiperNcmStep",
+    "HiperProdutoStep",
+    "HiperUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java",
+  "direcao": "origem (entrada) — o worker le deste sistema"
+}

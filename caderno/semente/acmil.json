@@ -1,0 +1,48 @@
+{
+  "sistema": "acmil",
+  "nome_completo": "ACMIL",
+  "chave_no_portal": "acmil",
+  "pacote_no_worker": "br.com.lcsistemas.syspdv.acmil",
+  "origem": {
+    "sgbd": "Firebird (da nota curada, nao do codigo)",
+    "observacao": "Firebird 2.5, tabelas TB_*. EXCLUIDO='*' marca registro apagado. NBM vira ncm sem ponto. CEST vem direto."
+  },
+  "estado": "implementado_no_worker",
+  "entidades_suportadas": [
+    "produto",
+    "cliente",
+    "fornecedor",
+    "categoria",
+    "unidade",
+    "fabricante",
+    "tributacao"
+  ],
+  "tabelas_de_origem_conhecidas": [
+    "tb_bairro",
+    "tb_cest",
+    "tb_cidade",
+    "tb_cliente",
+    "tb_fabricante",
+    "tb_fornecedor",
+    "tb_grupo",
+    "tb_ncm",
+    "tb_produto",
+    "tb_produto_fornecedor",
+    "tb_produtoean",
+    "tb_subgrupo",
+    "tb_unidade"
+  ],
+  "steps": [
+    "AcmilCategoriaStep",
+    "AcmilCestStep",
+    "AcmilCidadeResolver",
+    "AcmilClienteStep",
+    "AcmilFabricanteStep",
+    "AcmilFornecedorStep",
+    "AcmilNcmStep",
+    "AcmilProdutoStep",
+    "AcmilSubcategoriaStep",
+    "AcmilUnidadeStep"
+  ],
+  "fonte": "extraido_do_worker_java"
+}
